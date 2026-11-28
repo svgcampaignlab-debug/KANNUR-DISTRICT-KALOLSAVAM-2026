@@ -2538,27 +2538,47 @@ async function pdfLines(file){
  const lib=await pdfLib();const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const out=[];
  for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();const rows=[];
   tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=it.transform[5],x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r){r={y,c:[]};rows.push(r)}r.c.push({x,w:it.width||0,s:it.str})});
-  rows.sort((a,b)=>b.y-a.y).forEach(r=>{r.c.sort((a,b)=>a.x-b.x);let s='',px=null;const cells=[];let cell='';r.c.forEach(c=>{if(px!==null&&c.x-px>14){cells.push(cell.trim());cell=''}else if(px!==null&&c.x-px>1.5)cell+=' ';cell+=c.s;px=c.x+c.w});cells.push(cell.trim());out.push({p,cells:cells.filter(Boolean),t:cells.filter(Boolean).join(' | ')})})}
+  rows.sort((a,b)=>b.y-a.y).forEach(r=>{r.c.sort((a,b)=>a.x-b.x);let px=null;const cells=[];let cur=null;r.c.forEach(c=>{if(cur===null||c.x-px>9){cur={s:'',x:c.x};cells.push(cur)}else if(c.x-px>1.5)cur.s+=' ';cur.s+=c.s;px=c.x+c.w});const C=cells.map(c=>({s:c.s.trim(),x:c.x})).filter(c=>c.s);out.push({p,cells:C.map(c=>c.s),cx:C.map(c=>c.x),t:C.map(c=>c.s).join(' | ')})})}
  return out;
 }
 const SCHOOLRE=/(H\.?\s?S\.?\s?S|G\.?H\.?S|HSS|HS\b|U\.?P\.?\s?S|UPS|L\.?P\.?\s?S|SCHOOL|VIDYALAYA|VHSS|EMHS|സ്കൂൾ|വിദ്യാലയ)/i;
+const HCOL={reg:/reg|chest|code\s*no|cand|adm|രജി|ചെസ്റ്റ്/i,name:/name|പേര്/i,school:/school|institution|സ്കൂൾ|വിദ്യാലയ/i,grade:/grade|ഗ്രേഡ്/i,place:/rank|position|place|prize|സ്ഥാനം|result/i,sd:/sub\s*-?\s*dist|ഉപജില്ല|sub$/i,pts:/point|mark|score/i,sl:/^(sl|si|s\.?\s*no|no\.?|#|ക്രമ)/i,cls:/^class|std|ക്ലാസ്/i};
+function hdrOf(L){const H={};let n=0;L.cells.forEach((c,i)=>{for(const k in HCOL){if(H[k]===undefined&&HCOL[k].test(c)&&c.length<28){H[k]=L.cx[i];n++;break}}});return n>=2&&(H.grade!==undefined||H.name!==undefined)?H:null}
+function colOf(H,x){let best=null,bx=-1e9;for(const k in H){const hx=H[k];if(hx<=x+12&&hx>bx){bx=hx;best=k}}return best}
+const GRADE_RE=/^(?:grade\s*[:\-]?\s*)?([ABC])\s*(?:\+|grade)?$/i;
+const PLACE_RE=/^(1|1st|first|i|one|ഒന്നാം(?:\s*സ്ഥാനം)?)$/i;
 function parseResultLines(lines,code){
  const any=new Set(ITEMS.map(x=>x.code));const IX=regIndex();
- const run=preset=>{const out=[];let cur=preset?code:null;
+ const run=preset=>{const out=[];let cur=preset?code:null,H=null;
   for(const L of lines){
+   const h=hdrOf(L);if(h){H=h;continue}
    const t=L.t;const nums=(t.match(/\b\d{3,4}\b/g)||[]).map(Number);
-   const gm=t.match(/(?:^|[\s|(])([ABC])(?:\s*Grade)?(?=$|[\s|)])/i)||t.match(/\bGrade\s*[:\-]?\s*([ABC])\b/i);
+   const isRow=L.cells.some(c=>GRADE_RE.test(c))||/\b[ABC]\s*grade\b/i.test(t)||/\bgrade\s*[:\-]?\s*[ABC]\b/i.test(t);
    const hdr=nums.find(n=>any.has(n)&&!IX[String(n)]);
-   if(hdr&&(!gm||/item|ഇനം|code|competition/i.test(t)||L.cells.length<=3)){cur=hdr;continue}
-   if(cur!==code||!gm)continue;
-   const gr=gm[1].toUpperCase();
-   const pl=/\b(First|1st)\b/i.test(t)?1:0;
-   let reg='';for(const c of L.cells){const m=c.match(/^\s*([A-Z]?\d{2,6})\s*$/i);if(m&&IX[m[1].toUpperCase()]){reg=m[1].toUpperCase();break}}
-   const p=reg?IX[reg]:null;
-   const cells=L.cells.filter(c=>!/^\s*(\d+|[ABC]|[ABC]\s*Grade|First|Second|Third|1st|2nd|3rd|\d+\s*(points?|pts))\s*$/i.test(c));
-   const sch=cells.find(c=>SCHOOLRE.test(c))||'';const sd=cells.map(c=>sdFind(c)).find(Boolean);
-   const name=p?p.n:(cells.find(c=>c!==sch&&!sdFind(c)&&/[A-Za-zഀ-ൿ]{2}/.test(c))||'');
-   out.push({pl,gr,n:name,s:p?p.s:sch,sd:p?p.sd:(sd?sd[1]:''),r:reg});
+   if(hdr&&!isRow&&(/item|ഇനം|code|competition|event/i.test(t)||L.cells.length<=4)){cur=hdr;continue}
+   if(cur!==code||!isRow)continue;
+   const o={pl:0,gr:'',n:'',s:'',sd:'',r:''};const rest=[];
+   L.cells.forEach((c,i)=>{const k=H?colOf(H,L.cx[i]):null;
+    if(k==='grade'){const m=c.match(/([ABC])/i);if(m&&!o.gr){o.gr=m[1].toUpperCase();return}}
+    if(k==='place'){if(PLACE_RE.test(c.trim())||/\bfirst\b|\b1st\b/i.test(c))o.pl=1;return}
+    if(k==='reg'){const m=c.match(/([A-Z]{0,3}\s?-?\d{2,7})/i);if(m){o.r=m[1].replace(/\s|-/g,'').toUpperCase();return}}
+    if(k==='name'&&!o.n){o.n=c;return}
+    if(k==='school'&&!o.s){o.s=c;return}
+    if(k==='sd'){const f=sdFind(c);o.sd=f?f[1]:c;return}
+    if(k==='sl'||k==='pts'||k==='cls')return;
+    rest.push(c)});
+   /* fall-backs when there is no usable header */
+   if(!o.gr){for(const c of L.cells){const m=c.trim().match(GRADE_RE);if(m){o.gr=m[1].toUpperCase();break}}if(!o.gr){const m=t.match(/\b([ABC])\s*grade\b/i)||t.match(/\bgrade\s*[:\-]?\s*([ABC])\b/i);if(m)o.gr=m[1].toUpperCase()}}
+   if(!o.pl&&/\b(first|1st)\b|ഒന്നാം/i.test(t))o.pl=1;
+   if(!o.r){for(const c of L.cells){const v=c.trim().toUpperCase().replace(/\s|-/g,'');if(IX[v]){o.r=v;break}}}
+   if(!o.r){for(const c of rest){const m=c.trim().match(/^([A-Z]{0,3}\d{3,7})$/i);if(m&&+m[1]!==code&&!(+m[1]<=100)){o.r=m[1].toUpperCase();break}}}
+   const p=o.r?IX[o.r]:null;
+   const txt=rest.filter(c=>!/^\s*(\d+(\.\d+)?|[ABC]|[ABC]\s*grade|first|second|third|1st|2nd|3rd|\d+\s*(points?|pts|marks?))\s*$/i.test(c)&&c.trim().toUpperCase()!==o.r);
+   if(!o.s)o.s=txt.find(c=>SCHOOLRE.test(c))||'';
+   if(!o.sd){const f=txt.map(sdFind).find(Boolean);if(f)o.sd=f[1]}
+   if(!o.n)o.n=txt.find(c=>c!==o.s&&!sdFind(c)&&/[A-Za-zഀ-ൿ]{2}/.test(c))||'';
+   if(p){o.n=o.n||p.n;o.s=o.s||p.s;o.sd=o.sd||p.sd}
+   out.push(o);
   }
   return out};
  let rows=run(false);if(!rows.length)rows=run(true);
