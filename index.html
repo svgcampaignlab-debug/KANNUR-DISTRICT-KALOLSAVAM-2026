@@ -1181,6 +1181,13 @@ body.has-ft #app{padding-bottom:calc(var(--tabH) + 64px)}
 .sdates button.on small,.sdates button.on b,.sdates button.on em{color:#fff}
 .sdates button:disabled{opacity:.35;cursor:not-allowed}
 .sitems{border-top:1px solid var(--line)}
+.elig{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;background:#e6f4ea;color:#1b6e35;font-family:var(--en);font-weight:800;font-size:11.5px;border:1px solid #b9e0c4}
+.rpick{padding:12px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.rpick select#arsel{width:100%;margin-top:8px;padding:6px;border-radius:12px;border:1px solid #d7dcea;font-family:var(--ml-d);font-size:14px;background:#fff}
+.rsel{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f2b134}
+.rsel b{display:block;font-family:var(--en);font-weight:800}
+.rsel small{font-family:var(--ml-d);color:var(--muted);font-size:12.5px}
+.wdot{display:inline-block;width:26px;height:26px;border-radius:50%;background:#f1e7d6;border:2px solid #e3d2b3}
 /* footer credit */
 .katf{display:flex;justify-content:center;margin:34px 0 0;padding:0 4px}
 .katf .kin{display:flex;align-items:center;gap:12px;max-width:100%;padding:10px 18px 10px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
@@ -2294,7 +2301,8 @@ const entriesOf=code=>{regIndex();return ENTX[code]||0};
 const resOf=code=>{const r=(ST.results||{})[code];return r&&(r.rows||[]).length?r:null};
 const resultBtn=x=>resOf(x.code)?`<button type="button" class="btn pri" style="--c:#d68a00;width:100%;margin-top:12px" data-res="${x.code}">🏆 ഫലം കാണുക</button>`:'';
 const GP={A:5,B:3,C:1};
-const PLC={1:['🥇','First'],2:['🥈','Second'],3:['🥉','Third']};
+const PLC={1:['🥇','First']};
+const ELIG=(w,x)=>w.pl===1&&x&&x.cat!=='UP'?'<span class="elig">✔ Eligible for Higher Level</span>':'';
 const fmtT=ts=>ts?new Date(ts).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:true}):'';
 const vnoTxt=v=>v.no==='★'?'Off-stage':'Stage '+String(v.no).padStart(2,'0');
 const itemsOf=(vid,day)=>ITEMS.filter(x=>x.v===vid&&x.d===day).sort((a,b)=>tval(a.t)-tval(b.t));
@@ -2368,7 +2376,7 @@ function findShow(){
   <div class="fith"><div><b>${itTitle(x)}</b><small>${FEST[x.fest]} · ${x.cat} · #${x.code}</small></div>${stPill(x)}</div>
   <div class="fitg"><div><small>${x.v==='os'?'Hall':'Stage'}</small><b class="big">${x.v==='os'?esc(x.room.split(' ')[0]):v.no}</b><span>${esc(v.n||'')}</span></div><div><small>Day</small><b class="big">${x.d}</b><span>${dML(x.d)} · ${DB_[x.d][2]}</span></div></div>
   <div class="fitg"><div><small>Time</small><b>${x.t}</b></div><div><small>Where</small><b class="sm">${esc(v.bl||'')}${x.room?' · റൂം '+esc(x.room):''}</b></div></div>
-  ${mine?`<div class="fwin">🏆 ${mine.pl&&PLC[mine.pl]?PLC[mine.pl][1]+' · ':''}${mine.gr?mine.gr+' Grade':''}<button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(mine.r||'')}|${esc(mine.n||'')}">🎨 Poster</button></div>`:''}
+  ${mine?`<div class="fwin">🏆 ${mine.pl&&PLC[mine.pl]?PLC[mine.pl][1]+' · ':''}${mine.gr?mine.gr+' Grade':''}${ELIG(mine,x)}<button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(mine.r||'')}|${esc(mine.n||'')}">🎨 Poster</button></div>`:''}
   <div class="fita"><button type="button" class="btn pri sm" style="--c:${v.c}" data-vp="${x.v}">${I.stage}${x.v==='os'?'Off-stage':'Stage '+v.no}</button><a class="btn ghost sm" href="${mapsDir(v.q||'')}" target="_blank" rel="noopener">${I.nav}Navigate</a></div></article>`}).join('')||'<div class="empty">ഇനങ്ങൾ ചേർത്തിട്ടില്ല</div>'}`;
 }
 
@@ -2382,7 +2390,7 @@ function renderResultsK(){
  const L=resItems(RS.fest,RS.cat).filter(x=>!RS.q||String(x.code).startsWith(RS.q)||(x.en||'').toLowerCase().includes(RS.q.toLowerCase())||x.n.includes(RS.q));
  const out=L.filter(x=>resOf(x.code)),wait=L.filter(x=>!resOf(x.code));
  const pdfs=Object.entries(ST.rpdfs||{}).filter(([k])=>k.startsWith(RS.fest+'_')&&(RS.cat==='ALL'||k===RS.fest+'_'+RS.cat));
- const rrow=x=>{const r=resOf(x.code);const top=r?(r.rows||[]).slice().sort((a,b)=>(a.pl||9)-(b.pl||9))[0]:null;return `<button type="button" class="rrow${r?'':' wait'}" data-res="${x.code}"><span class="rc">${x.code}</span><span class="rn"><b>${itTitle(x)} <em>${x.cat}</em></b><small>${r?(top?`${top.pl&&PLC[top.pl]?PLC[top.pl][0]:''} ${esc(top.n||'')} · ${esc(top.s||'')}`:''):'Results awaited'}</small></span><span class="ch">›</span></button>`};
+ const rrow=x=>{const r=resOf(x.code);const top=r?(r.rows||[]).find(w=>w.pl===1)||null:null;return `<button type="button" class="rrow${r?'':' wait'}" data-res="${x.code}"><span class="rc">${x.code}</span><span class="rn"><b>${itTitle(x)} <em>${x.cat}</em></b><small>${r?(top?`🥇 ${esc(top.n||'')} · ${esc(top.s||'')}`:'Results out'):'Results awaited'}</small></span><span class="ch">›</span></button>`};
  scr('results').innerHTML=`<div class="rsearch"><div class="rsh">${I.search2}<div><b>Find a result by item code or name</b><small>സമയക്രമത്തിലെ ഇനം കോഡ് അല്ലെങ്കിൽ പേര് നൽകുക</small></div></div>
   <div class="fbox">#<input id="rq" type="search" placeholder="e.g. 631 or Mono Act" value="${esc(RS.q)}" aria-label="ഇനം തിരയുക"></div>
   <div class="rtry">Try: ${[631,301,944].map(c=>`<button type="button" class="chip" data-rq="${c}" style="--c:#d68a00"><i></i>${c}</button>`).join('')}</div></div>
@@ -2401,8 +2409,9 @@ function openRes(code){
  const rows=r?(r.rows||[]).slice().sort((a,b)=>(a.pl||9)-(b.pl||9)||('ABC'.indexOf(a.gr||'Z')-'ABC'.indexOf(b.gr||'Z'))):[];
  openSheet(`<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>
  <div class="sbanner" style="--c:#d68a00"><span class="mchip"><i>${I.trophy}</i>#${x.code} · ${FEST[x.fest]} · ${catL(x)}</span><h3>${itTitle(x)}</h3><p style="margin:2px 0 0;opacity:.9">${esc(x.n)}</p></div>
- ${rows.length?`<div class="wlist">${rows.map((w,i)=>`<div class="wrow" style="--i:${i}"><span class="wm">${w.pl&&PLC[w.pl]?PLC[w.pl][0]:'🎖️'}</span><div class="wi"><b>${esc(w.n||'')}</b><small>${esc(w.s||'')}${w.sd?' · '+esc(sdML(w.sd)):''}${w.r?' · Reg '+esc(w.r):''}</small></div><span class="gchip g-${w.gr||'x'}">${w.gr||'—'}</span><button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(w.r||'')}|${esc(w.n||'')}|${i}">🎨 Poster</button></div>`).join('')}</div>
+ ${rows.length?`<div class="wlist">${rows.map((w,i)=>`<div class="wrow" style="--i:${i}"><span class="wm">${w.pl===1?'🥇':'<i class="wdot"></i>'}</span><div class="wi"><b>${esc(w.n||'')}</b><small>${esc(w.s||'')}${w.sd?' · '+esc(sdML(w.sd)):''}${w.r?' · Reg '+esc(w.r):''}</small>${ELIG(w,x)}</div><span class="gchip g-${w.gr||'x'}">${w.gr||'—'}</span><button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(w.r||'')}|${esc(w.n||'')}|${i}">🎨 Poster</button></div>`).join('')}</div>
  <p class="note">"Poster" അമർത്തിയാൽ പേര്, ഗ്രേഡ്, സ്കൂൾ, ഉപജില്ല എന്നിവ സ്വയം ചേർന്ന പോസ്റ്റർ തുറക്കും — ഫോട്ടോ മാത്രം ചേർത്ത് ഡൗൺലോഡ് ചെയ്യാം.</p>`:`<div class="empty">ഫലം പ്രസിദ്ധീകരിച്ചിട്ടില്ല · Results awaited</div>`}
+ ${(ST.rpdfs||{})['i'+x.code]?`<a class="btn ghost" style="width:100%;margin-bottom:10px" href="${esc(ST.rpdfs['i'+x.code].url)}" target="_blank" rel="noopener">${I.pdf}Result PDF</a>`:''}
  <div class="rows" style="--c:${v.c}"><div class="rw"><span class="ri">${I.stage}</span><div><small>വേദി · സമയം</small><b>${esc(v.short||'')} · ${dML(x.d)} · ${x.t}</b></div></div></div>`);
 }
 function posterFromResult(code,reg,name,idx){
@@ -2410,7 +2419,7 @@ function posterFromResult(code,reg,name,idx){
  const rows=(r.rows||[]).slice().sort((a,b)=>(a.pl||9)-(b.pl||9)||('ABC'.indexOf(a.gr||'Z')-'ABC'.indexOf(b.gr||'Z')));
  const w=rows.find(y=>reg&&String(y.r||'')===reg)||rows.find(y=>y.n===name)||rows[+idx||0];if(!w)return;
  const p=regIndex()[String(w.r||'').toUpperCase()]||{};
- let grade=w.gr||'A';if(w.pl>=1&&w.pl<=3&&grade==='A')grade=w.pl+'A';
+ let grade=w.gr||'A';if(w.pl===1&&grade==='A')grade='1A';
  pmPrefill({type:x.grp?'grp':'ind',item:x.en||x.n,cat:x.cat,name:w.n||p.n||'',school:w.s||p.s||'',sub:sdML(w.sd||p.sd||''),grade});
  closeSheet();go('poster');setTimeout(()=>{const r2=$('#pmroot');if(r2){pmRender(r2);r2.scrollIntoView({block:'start'})}},60);
 }
@@ -2514,26 +2523,27 @@ async function pdfLines(file){
  return out;
 }
 const SCHOOLRE=/(H\.?\s?S\.?\s?S|G\.?H\.?S|HSS|HS\b|U\.?P\.?\s?S|UPS|L\.?P\.?\s?S|SCHOOL|VIDYALAYA|VHSS|EMHS|സ്കൂൾ|വിദ്യാലയ)/i;
-function parseResultLines(lines,slot){
- const [fest,cat]=slot.split('_');const allowed=new Set(ITEMS.filter(x=>x.fest===fest&&x.cat===cat).map(x=>x.code));
+function parseResultLines(lines,code){
  const any=new Set(ITEMS.map(x=>x.code));const IX=regIndex();
- const res={};let curC=null;
- for(const L of lines){
-  const t=L.t;const nums=(t.match(/\b\d{3,4}\b/g)||[]).map(Number);
-  const gm=t.match(/(?:^|[\s|(])([ABC])(?:\s*Grade)?(?=$|[\s|)])/i)||t.match(/\bGrade\s*[:\-]?\s*([ABC])\b/i);
-  const hdr=nums.find(n=>allowed.has(n))||(!gm&&nums.find(n=>any.has(n)));
-  if(hdr&&(!gm||/item|ഇനം|code|competition/i.test(t)||L.cells.length<=3)){if(allowed.has(hdr)){curC=hdr;res[curC]=res[curC]||[]}else curC=null;continue}
-  if(!curC||!gm)continue;
-  const gr=gm[1].toUpperCase();
-  let pl=0;const pm=t.match(/\b(First|Second|Third|1st|2nd|3rd|I{1,3})\b/i);if(pm){const k=pm[1].toLowerCase();pl=/^(first|1st|i)$/.test(k)?1:/^(second|2nd|ii)$/.test(k)?2:/^(third|3rd|iii)$/.test(k)?3:0}
-  let reg='';for(const c of L.cells){const m=c.match(/^\s*([A-Z]?\d{2,6})\s*$/i);if(m&&IX[m[1].toUpperCase()]){reg=m[1].toUpperCase();break}}
-  const p=reg?IX[reg]:null;
-  const cells=L.cells.filter(c=>!/^\s*(\d+|[ABC]|[ABC]\s*Grade|First|Second|Third|1st|2nd|3rd|\d+\s*(points?|pts))\s*$/i.test(c));
-  const sch=cells.find(c=>SCHOOLRE.test(c))||'';const sd=cells.map(c=>sdFind(c)).find(Boolean);
-  const name=p?p.n:(cells.find(c=>c!==sch&&!sdFind(c)&&/[A-Za-z\u0d00-\u0d7f]{2}/.test(c))||'');
-  res[curC].push({pl,gr,n:name,s:p?p.s:sch,sd:p?p.sd:(sd?sd[1]:''),r:reg});
- }
- return res;
+ const run=preset=>{const out=[];let cur=preset?code:null;
+  for(const L of lines){
+   const t=L.t;const nums=(t.match(/\b\d{3,4}\b/g)||[]).map(Number);
+   const gm=t.match(/(?:^|[\s|(])([ABC])(?:\s*Grade)?(?=$|[\s|)])/i)||t.match(/\bGrade\s*[:\-]?\s*([ABC])\b/i);
+   const hdr=nums.find(n=>any.has(n)&&!IX[String(n)]);
+   if(hdr&&(!gm||/item|ഇനം|code|competition/i.test(t)||L.cells.length<=3)){cur=hdr;continue}
+   if(cur!==code||!gm)continue;
+   const gr=gm[1].toUpperCase();
+   const pl=/\b(First|1st)\b/i.test(t)?1:0;
+   let reg='';for(const c of L.cells){const m=c.match(/^\s*([A-Z]?\d{2,6})\s*$/i);if(m&&IX[m[1].toUpperCase()]){reg=m[1].toUpperCase();break}}
+   const p=reg?IX[reg]:null;
+   const cells=L.cells.filter(c=>!/^\s*(\d+|[ABC]|[ABC]\s*Grade|First|Second|Third|1st|2nd|3rd|\d+\s*(points?|pts))\s*$/i.test(c));
+   const sch=cells.find(c=>SCHOOLRE.test(c))||'';const sd=cells.map(c=>sdFind(c)).find(Boolean);
+   const name=p?p.n:(cells.find(c=>c!==sch&&!sdFind(c)&&/[A-Za-zഀ-ൿ]{2}/.test(c))||'');
+   out.push({pl,gr,n:name,s:p?p.s:sch,sd:p?p.sd:(sd?sd[1]:''),r:reg});
+  }
+  return out};
+ let rows=run(false);if(!rows.length)rows=run(true);
+ return {[code]:rows};
 }
 async function uploadAny(file){
  if(MODE==='remote'){const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(file)});
@@ -2543,34 +2553,49 @@ async function uploadAny(file){
 let RREV=null;
 function adminResultsHTML(){
  const R0=ST.results||{};const done=Object.keys(R0).filter(k=>(R0[k].rows||[]).length).length;
- return `<p class="ahelp">ഓരോ വിഭാഗത്തിന്റെയും റിസൾട്ട് PDF അപ്‌ലോഡ് ചെയ്താൽ ആപ്പ് അത് വായിച്ച് ഓരോ ഇനത്തിന്റെയും വിജയികളെ കണ്ടെത്തും. സേവ് ചെയ്യും മുമ്പ് പരിശോധിച്ച് തിരുത്താം. Results പേജിലും Points table-ലും സ്വയം വരും.</p>
- <div class="slots">${SLOTS.map(([k,n])=>{const o=(ST.rpdfs||{})[k];const [f,c]=k.split('_');const tot=ITEMS.filter(x=>x.fest===f&&x.cat===c).length;const hv=ITEMS.filter(x=>x.fest===f&&x.cat===c&&resOf(x.code)).length;return `<div class="slot"><div><b>${n}</b><small>${hv}/${tot} ഇനങ്ങൾക്ക് ഫലം${o?' · '+esc(o.name||'PDF'):''}</small></div><label class="btn pri sm" style="--c:#0f6a72">${I.upl}PDF<input type="file" accept="application/pdf" data-rslot="${k}" hidden></label>${o&&o.url?`<a class="ib" href="${esc(o.url)}" target="_blank" rel="noopener" aria-label="PDF">${I.pdf}</a>`:''}</div>`}).join('')}</div>
- <div class="aph" style="margin-top:14px"><h3 style="font-size:17px">ഇനം തിരിച്ച് ഫലം (${done})</h3><button type="button" class="btn pri sm" style="--c:#d68a00" data-rman="">${I.plus}കൈകൊണ്ട് ചേർക്കുക</button></div>
+ const sel=ADM.rc&&ICODE[ADM.rc]?ICODE[ADM.rc]:null;
+ const opts=ITEMS.slice().sort((a,b)=>a.code-b.code).filter(y=>!ADM.rf||String(y.code).startsWith(ADM.rf)||(y.en||'').toLowerCase().includes(ADM.rf.toLowerCase())||y.n.includes(ADM.rf));
+ return `<p class="ahelp">ഇനം തിരഞ്ഞെടുത്ത് ആ ഇനത്തിന്റെ മാത്രം ഫലം ചേർക്കുക — ഫലത്തിന്റെ PDF അപ്‌ലോഡ് ചെയ്യാം, അല്ലെങ്കിൽ കൈകൊണ്ട് ചേർക്കാം. ഒന്നാം സ്ഥാനം (First) മാത്രമേ കാണിക്കൂ; HS, HSS ഇനങ്ങളിൽ ഒന്നാം സ്ഥാനക്കാർക്ക് "Eligible for Higher Level" എന്ന് സ്വയം വരും.</p>
+ <div class="rpick"><h4 class="fsh" style="margin-top:0">1 · ഇനം തിരഞ്ഞെടുക്കുക</h4>
+ <input class="search" id="arf" type="search" placeholder="കോഡ് / പേര് തിരയുക — ഉദാ: 631" value="${esc(ADM.rf||'')}">
+ <select id="arsel" size="6">${opts.map(y=>`<option value="${y.code}"${sel&&sel.code===y.code?' selected':''}>${resOf(y.code)?'✓ ':''}${y.code} · ${esc(y.en||y.n)} · ${y.cat}${y.g?' '+y.g:''} · ${FEST[y.fest]}</option>`).join('')}</select>
+ ${sel?`<div class="rsel"><div><b>#${sel.code} ${itTitle(sel)} · ${sel.cat}</b><small>${FEST[sel.fest]} · ${esc(sel.n)} · ${resOf(sel.code)?'ഫലം ചേർത്തിട്ടുണ്ട് ✓':'ഫലം ചേർത്തിട്ടില്ല'}${(ST.rpdfs||{})['i'+sel.code]?' · PDF ✓':''}</small></div></div>
+ <h4 class="fsh">2 · ഫലം ചേർക്കുക</h4>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn pri" style="--c:#0f6a72">${I.upl}ഈ ഇനത്തിന്റെ PDF<input type="file" accept="application/pdf" id="ritem" hidden></label><button type="button" class="btn pri" style="--c:#d68a00" data-rman="${sel.code}">${I.edit}കൈകൊണ്ട് ചേർക്കുക / തിരുത്തുക</button></div>`:'<p class="note">മുകളിലെ ലിസ്റ്റിൽ നിന്ന് ഒരു ഇനം തിരഞ്ഞെടുക്കുക.</p>'}</div>
+ <div class="aph" style="margin-top:16px"><h3 style="font-size:17px">ഫലം ചേർത്ത ഇനങ്ങൾ (${done})</h3></div>
  <input class="search" id="arq" type="search" placeholder="ഇനം കോഡ് / പേര്" value="${esc(ADM.rq||'')}">
- <div>${ITEMS.filter(x=>resOf(x.code)&&(!ADM.rq||String(x.code).startsWith(ADM.rq)||(x.en||'').toLowerCase().includes(ADM.rq.toLowerCase())||x.n.includes(ADM.rq))).sort((a,b)=>a.code-b.code).map(x=>`<div class="arow"><div class="atx"><b>#${x.code} ${itTitle(x)} · ${x.cat}</b><small>${(resOf(x.code).rows||[]).map(w=>(w.pl?PLC[w.pl][0]:'')+' '+(w.n||'')+' ('+(w.gr||'-')+')').join(' · ')}</small></div><div class="abtns"><button type="button" class="ib" data-rman="${x.code}" aria-label="തിരുത്തുക">${I.edit}</button><button type="button" class="ib del" data-rdel="${x.code}" aria-label="നീക്കം ചെയ്യുക">${I.trash}</button></div></div>`).join('')||'<div class="empty">ഫലങ്ങൾ ചേർത്തിട്ടില്ല</div>'}</div>`;
+ <div>${ITEMS.filter(x=>resOf(x.code)&&(!ADM.rq||String(x.code).startsWith(ADM.rq)||(x.en||'').toLowerCase().includes(ADM.rq.toLowerCase())||x.n.includes(ADM.rq))).sort((a,b)=>a.code-b.code).map(x=>`<div class="arow"><div class="atx"><b>#${x.code} ${itTitle(x)} · ${x.cat}</b><small>${(resOf(x.code).rows||[]).map(w=>(w.pl===1?'🥇 ':'')+(w.n||'')+' ('+(w.gr||'-')+')').join(' · ')}</small></div><div class="abtns"><button type="button" class="ib" data-rman="${x.code}" aria-label="തിരുത്തുക">${I.edit}</button><button type="button" class="ib del" data-rdel="${x.code}" aria-label="നീക്കം ചെയ്യുക">${I.trash}</button></div></div>`).join('')||'<div class="empty">ഫലങ്ങൾ ചേർത്തിട്ടില്ല</div>'}</div>`;
 }
 function adminResultsBind(){
- $$('[data-rslot]').forEach(inp=>inp.addEventListener('change',async()=>{const f=inp.files[0];if(!f)return;const slot=inp.dataset.rslot;toast('PDF വായിക്കുന്നു…');
-  try{const lines=await pdfLines(f);const parsed=parseResultLines(lines,slot);let url='';try{url=await uploadAny(f)}catch(e){toast(e.message)}
-   RREV={slot,parsed,url,name:f.name,lines:lines.length};openReview()}catch(err){toast(err.message||'PDF വായിക്കാനായില്ല')}inp.value=''}));
+ const sl=$('#arsel');if(sl)sl.addEventListener('change',()=>{ADM.rc=+sl.value;renderAdmin()});
+ const rf=$('#arf');if(rf)rf.addEventListener('input',()=>{ADM.rf=rf.value.trim();clearTimeout(rf._t);rf._t=setTimeout(()=>{const m=ITEMS.find(y=>String(y.code)===ADM.rf);if(m)ADM.rc=m.code;renderAdmin();const n=$('#arf');n&&(n.focus(),n.setSelectionRange(n.value.length,n.value.length))},350)});
+ const fi=$('#ritem');if(fi)fi.addEventListener('change',async()=>{const f=fi.files[0];if(!f)return;const code=ADM.rc;toast('PDF വായിക്കുന്നു…');
+  let parsed={[code]:[]},lines=[];
+  try{lines=await pdfLines(f);parsed=parseResultLines(lines,code)}catch(err){toast(err.message||'PDF വായിക്കാനായില്ല')}
+  let url='';try{url=await uploadAny(f)}catch(e){toast(e.message)}
+  const ex=resOf(code);if(!parsed[code].length&&ex)parsed[code]=clone(ex.rows);if(!parsed[code].length)parsed[code]=[{pl:1,gr:'A'},{gr:'A'},{gr:'A'}];
+  RREV={code,parsed,url,name:f.name,lines:lines.length};openReview();fi.value=''});
  const q=$('#arq');if(q)q.addEventListener('input',()=>{ADM.rq=q.value.trim();clearTimeout(q._t);q._t=setTimeout(()=>{renderAdmin();const n=$('#arq');n&&(n.focus(),n.setSelectionRange(n.value.length,n.value.length))},350)});
 }
-const rowEd=(w,i)=>`<tr data-ri="${i}"><td><select data-f="pl"><option value="0"${!w.pl?' selected':''}>—</option><option value="1"${w.pl==1?' selected':''}>1st</option><option value="2"${w.pl==2?' selected':''}>2nd</option><option value="3"${w.pl==3?' selected':''}>3rd</option></select></td><td><select data-f="gr">${['A','B','C',''].map(g=>`<option${(w.gr||'')===g?' selected':''}>${g}</option>`).join('')}</select></td><td><input data-f="r" value="${esc(w.r||'')}" placeholder="Reg"></td><td><input data-f="n" value="${esc(w.n||'')}" placeholder="പേര്"></td><td><input data-f="s" value="${esc(w.s||'')}" placeholder="സ്കൂൾ"></td><td><select data-f="sd"><option value="">ഉപജില്ല</option>${SUBD.map(([m,e])=>`<option value="${e}"${sdEN(w.sd)===e?' selected':''}>${m}</option>`).join('')}</select></td><td><button type="button" class="ib del" data-rrm="${i}">✕</button></td></tr>`;
-function readRows(tb){return [...tb.querySelectorAll('tr[data-ri]')].map(tr=>{const o={};tr.querySelectorAll('[data-f]').forEach(e=>o[e.dataset.f]=e.value.trim());o.pl=+o.pl||0;const p=regIndex()[String(o.r||'').toUpperCase()];if(p){o.n=o.n||p.n;o.s=o.s||p.s;o.sd=o.sd||p.sd}return o}).filter(o=>o.n||o.r)}
+const rowEd=(w,i)=>`<tr data-ri="${i}"><td><select data-f="pl"><option value="0"${!w.pl?' selected':''}>—</option><option value="1"${w.pl==1?' selected':''}>First</option></select></td><td><select data-f="gr">${['A','B','C',''].map(g=>`<option${(w.gr||'')===g?' selected':''}>${g}</option>`).join('')}</select></td><td><input data-f="r" value="${esc(w.r||'')}" placeholder="Reg"></td><td><input data-f="n" value="${esc(w.n||'')}" placeholder="പേര്"></td><td><input data-f="s" value="${esc(w.s||'')}" placeholder="സ്കൂൾ"></td><td><select data-f="sd"><option value="">ഉപജില്ല</option>${SUBD.map(([m,e])=>`<option value="${e}"${sdEN(w.sd)===e?' selected':''}>${m}</option>`).join('')}</select></td><td><button type="button" class="ib del" data-rrm="${i}">✕</button></td></tr>`;
+function readRows(tb){return [...tb.querySelectorAll('tr[data-ri]')].map(tr=>{const o={};tr.querySelectorAll('[data-f]').forEach(e=>o[e.dataset.f]=e.value.trim());o.pl=+o.pl===1?1:0;const p=regIndex()[String(o.r||'').toUpperCase()];if(p){o.n=o.n||p.n;o.s=o.s||p.s;o.sd=o.sd||p.sd}return o}).filter(o=>o.n||o.r)}
 function openReview(){
- const P=RREV.parsed;const codes=Object.keys(P).map(Number).filter(c=>P[c].length);
+ const c=RREV.code,x=ICODE[c];const rows=RREV.parsed[c]||[];
  openSheet(`<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>
- <div class="sbanner" style="--c:#0f6a72"><span class="mchip"><i>${I.pdf}</i>${esc(RREV.name)} · ${RREV.lines} വരികൾ</span><h3>${SLOTS.find(s=>s[0]===RREV.slot)[1]} — ${codes.length} ഇനങ്ങൾ കണ്ടെത്തി</h3></div>
- ${codes.length?'':'<p class="demo">PDF-ൽ നിന്ന് ഫലങ്ങൾ സ്വയം കണ്ടെത്താനായില്ല. PDF സൂക്ഷിച്ചിട്ടുണ്ട് (Results പേജിൽ ഡൗൺലോഡ് ലിങ്ക്). "കൈകൊണ്ട് ചേർക്കുക" വഴി ഫലങ്ങൾ ചേർക്കാം.</p>'}
- <div id="revw">${codes.map(c=>{const x=ICODE[c];return `<div class="revi" data-rc="${c}"><h4>#${c} ${x?itTitle(x):''} · ${x?x.cat:''}</h4><div class="tscroll"><table class="redt"><tbody>${P[c].map(rowEd).join('')}</tbody></table></div><button type="button" class="btn ghost sm" data-radd="${c}">${I.plus}വരി</button></div>`}).join('')}</div>
- <button type="button" class="btn pri" style="--c:#2e9e48;width:100%;margin-top:12px" id="revsave">✓ ${codes.length?'ഫലങ്ങൾ സേവ് ചെയ്യുക & പ്രസിദ്ധീകരിക്കുക':'PDF മാത്രം സേവ് ചെയ്യുക'}</button>`);
+ <div class="sbanner" style="--c:#0f6a72"><span class="mchip"><i>${I.pdf}</i>${esc(RREV.name)}</span><h3>#${c} ${x?itTitle(x)+' · '+x.cat:''}</h3></div>
+ <p class="ahelp">PDF-ൽ നിന്ന് വായിച്ചത് താഴെ. പരിശോധിച്ച് തിരുത്തി സേവ് ചെയ്യുക. ഒന്നാം സ്ഥാനക്കാരന് "First" തിരഞ്ഞെടുക്കുക.</p>
+ <div class="tscroll"><table class="redt"><thead><tr><th>സ്ഥാനം</th><th>ഗ്രേഡ്</th><th>Reg</th><th>പേര്</th><th>സ്കൂൾ</th><th>ഉപജില്ല</th><th></th></tr></thead><tbody id="revt">${rows.map(rowEd).join('')}</tbody></table></div>
+ <button type="button" class="btn ghost sm" id="revadd">${I.plus}വരി ചേർക്കുക</button>
+ <button type="button" class="btn pri" style="--c:#2e9e48;width:100%;margin-top:12px" id="revsave">✓ ഫലം സേവ് ചെയ്യുക & പ്രസിദ്ധീകരിക്കുക</button>`);
+ $('#revadd').onclick=()=>{const tb=$('#revt');tb.insertAdjacentHTML('beforeend',rowEd({gr:'A'},tb.children.length+Math.random()))};
+ $('#revt').addEventListener('change',e=>{const i=e.target.closest('[data-f="r"]');if(!i)return;const p=regIndex()[i.value.trim().toUpperCase()];if(!p)return;const tr=i.closest('tr');const set=(f,v)=>{const el=tr.querySelector(`[data-f="${f}"]`);if(el&&!el.value)el.value=v};set('n',p.n||'');set('s',p.s||'');const sd=sdFind(p.sd);if(sd)tr.querySelector('[data-f="sd"]').value=sd[1]});
  $('#revsave').onclick=async()=>{const b=$('#revsave');b.disabled=true;
-  try{const R0=clone(ST.results||{});$$('#revw .revi').forEach(d=>{const c=+d.dataset.rc;const rows=readRows(d.querySelector('tbody'));if(rows.length)R0[c]={ts:Date.now(),rows}});
-   await saveKey('results',R0);if(RREV.url){const P2=clone(ST.rpdfs||{});P2[RREV.slot]={url:RREV.url,name:RREV.name,ts:Date.now()};await saveKey('rpdfs',P2)}
-   closeSheet();toast('ഫലങ്ങൾ സേവ് ചെയ്തു ✓');renderAdmin()}catch(err){toast(err.message);b.disabled=false}};
+  try{const R0=clone(ST.results||{});const rws=readRows($('#revt'));if(rws.length)R0[c]={ts:Date.now(),rows:rws};
+   await saveKey('results',R0);if(RREV.url){const P2=clone(ST.rpdfs||{});P2['i'+c]={url:RREV.url,name:RREV.name,ts:Date.now()};await saveKey('rpdfs',P2)}
+   closeSheet();toast('ഫലം സേവ് ചെയ്തു ✓');renderAdmin()}catch(err){toast(err.message);b.disabled=false}};
 }
 function manualResult(code){
- const pick=!code;const x=code?ICODE[code]:null;const rows=x&&resOf(x.code)?clone(resOf(x.code).rows):[{pl:1,gr:'A'},{pl:2,gr:'A'},{pl:3,gr:'A'}];
+ const pick=!code;const x=code?ICODE[code]:null;const rows=x&&resOf(x.code)?clone(resOf(x.code).rows):[{pl:1,gr:'A'},{gr:'A'},{gr:'A'}];
  openSheet(`<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>
  <div class="sbanner" style="--c:#d68a00"><span class="mchip"><i>${I.trophy}</i>ഫലം ചേർക്കുക / തിരുത്തുക</span><h3>${x?'#'+x.code+' '+itTitle(x)+' · '+x.cat:'ഇനം തിരഞ്ഞെടുക്കുക'}</h3></div>
  ${pick?`<div class="fld full"><label>ഇനം കോഡ്</label><select id="mrc">${ITEMS.slice().sort((a,b)=>a.code-b.code).map(y=>`<option value="${y.code}">${y.code} · ${esc(y.en||y.n)} · ${y.cat}${y.g?' '+y.g:''}</option>`).join('')}</select></div>`:''}
@@ -2665,9 +2690,9 @@ function adminSmBind(){
   try{if(navigator.share){await navigator.share({text:txt});return}}catch(_){}try{await navigator.clipboard.writeText(txt);toast('കോപ്പി ചെയ്തു ✓')}catch(_){openSheet(`<button class="x" data-close>✕</button><div class="hd"></div><pre style="white-space:pre-wrap;font-family:var(--ml)">${esc(txt)}</pre>`)}};
  $('#streset').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='ഉറപ്പാണോ? വീണ്ടും അമർത്തുക';return}try{await saveKey('status',{});toast('Reset ✓');renderAdmin()}catch(e2){toast(e2.message)}};
 }
-ADM.smd=TODAY||1;ADM.rq='';ADM.gq='';
+ADM.smd=TODAY||1;ADM.rq='';ADM.gq='';ADM.rc=0;ADM.rf='';
 Object.assign(AF.notices,{o:1});
-AF.results={t:'Results (PDF)',ic:'trophy',custom:adminResultsHTML,bind:adminResultsBind,o:2,badge:()=>Object.keys(ST.results||{}).length};
+AF.results={t:'Results',ic:'trophy',custom:adminResultsHTML,bind:adminResultsBind,o:2,badge:()=>Object.keys(ST.results||{}).length};
 AF.regs={t:'Registrations',ic:'users',custom:adminRegsHTML,bind:adminRegsBind,o:3,badge:()=>(ST.regs||[]).length};
 AF.smpw={t:'Stage passwords',ic:'key',custom:adminSmHTML,bind:adminSmBind,o:4};
 ['contests','photos','media','poster','vehicles','contacts','schedule','venues','guides','orgs','settings'].forEach((k,i)=>{if(AF[k])AF[k].o=10+i});
