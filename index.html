@@ -1193,6 +1193,12 @@ body.has-ft #app{padding-bottom:calc(var(--tabH) + 64px)}
 .rdelb{color:#c62828!important;border-color:#f3c0bd!important}
 .rdelb.warn{background:#c62828!important;color:#fff!important}
 .rhid{color:#b26a00;font-family:var(--en)}.rpub{color:#1f7a37;font-family:var(--en)}
+.itic{display:inline-grid;place-items:center;width:1.55em;height:1.55em;margin-right:.35em;border-radius:.5em;background:linear-gradient(145deg,#fff7e6,#ffe7bf);box-shadow:inset 0 0 0 1px rgba(214,138,0,.25),0 2px 4px rgba(0,0,0,.08);font-size:.82em;line-height:1;vertical-align:-.28em;font-style:normal;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.sbanner .itic,.oshero .itic{background:rgba(255,255,255,.92)}
+.firstb{display:inline-flex;align-items:center;gap:4px;margin-bottom:3px;padding:2px 10px;border-radius:99px;background:linear-gradient(135deg,#ffe08a,#f2b134);color:#5a3a06;font-family:var(--en);font-weight:900;font-size:12px;letter-spacing:.03em}
+.wrow{flex-wrap:wrap}
+.wrow.w1{border-left:5px solid #1f9d4c;background:linear-gradient(90deg,#eafaf0,#fff 70%)}
+.wrow .elig{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:8px;padding:9px 12px;border-radius:14px;background:#1f9d4c;color:#fff;border:0;font-size:14px;font-weight:800;box-shadow:0 6px 14px rgba(31,157,76,.3)}
 /* footer credit */
 .katf{display:flex;justify-content:center;margin:34px 0 0;padding:0 4px}
 .katf .kin{display:flex;align-items:center;gap:12px;max-width:100%;padding:10px 18px 10px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
@@ -1623,7 +1629,7 @@ function tick(){
   <div class="cdfoot"><span>📍 ഗവ. ബ്രണ്ണൻ HSS, തലശ്ശേരി</span><em>ആദ്യ ദിനം ›</em></div>`}
  cd.querySelectorAll('.cdg b').forEach((b,i)=>{if(b.textContent!==v[i]){b.textContent=v[i];b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip')}});
 }
-const itemBtn=(x,i)=>`<button type="button" class="it" data-it="${x.id}" style="--c:${M[x.m].c};--i:${i||0}"><span class="mi">${M[x.m].s}</span><span class="tx"><b>${esc(x.n)} <span class="lvb">${catML(x)}</span>${stTag(x)}</b><small><span class="code">#${x.code}</span> ${x.t} · ${(VB[x.v]||{short:'—'}).short}${x.room?' · റൂം '+esc(x.room.split(' ')[0]):''} ${stPill(x)}</small></span><span class="ch">›</span></button>`;
+const itemBtn=(x,i)=>`<button type="button" class="it" data-it="${x.id}" style="--c:${M[x.m].c};--i:${i||0}"><span class="mi">${M[x.m].s}</span><span class="tx"><b>${icn(x)}${esc(x.n)} <span class="lvb">${catML(x)}</span>${stTag(x)}</b><small><span class="code">#${x.code}</span> ${x.t} · ${(VB[x.v]||{short:'—'}).short}${x.room?' · റൂം '+esc(x.room.split(' ')[0]):''} ${stPill(x)}</small></span><span class="ch">›</span></button>`;
 function openToday(){
  const T=todayInfo();if(!T){go('schedule');return}
  const D=DB_[T.day];
@@ -1682,7 +1688,7 @@ function openItem(id){
  const x=ITEMS[id];if(!x)return;const m=M[x.m],v=VB[x.v],D=DB_[x.d];
  const same=ITEMS.filter(y=>y.d===x.d&&y.v===x.v&&y.id!==x.id&&(x.v!=='os'||y.sub===x.sub)).slice(0,10);
  openSheet(`<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>
- <div class="sbanner" style="--c:${m.c}"><span class="mchip"><i>${m.s}</i>${m.n}</span><h3>${esc(x.n)}</h3></div>
+ <div class="sbanner" style="--c:${m.c}"><span class="mchip"><i>${m.s}</i>${m.n}</span><h3>${icn(x)}${esc(x.n)}</h3></div>
  <div class="rows" style="--c:${m.c}">
   <div class="rw"><span class="ri">${I.cal}</span><div><small>തീയതി</small><b>2026 ${dML(x.d)} · ${D[1]} (${D[4]})</b></div></div>
   <div class="rw"><span class="ri">${I.clock}</span><div><small>സമയം</small><b>${x.t}</b></div></div>
@@ -2309,10 +2315,17 @@ const resultBtn=x=>resOf(x.code)?`<button type="button" class="btn pri" style="-
 const GP={A:5,B:3,C:1};
 const PLC={1:['🥇','First']};
 const ELIG=(w,x)=>w.pl===1&&x&&x.cat!=='UP'?'<span class="elig">✔ Eligible for Higher Level</span>':'';
+const FIRSTB=w=>w.pl===1?'<span class="firstb">🥇 First</span>':'';
 const fmtT=ts=>ts?new Date(ts).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:true}):'';
 const vnoTxt=v=>v.no==='★'?'Off-stage':'Stage '+String(v.no).padStart(2,'0');
 const itemsOf=(vid,day)=>ITEMS.filter(x=>x.v===vid&&x.d===day).sort((a,b)=>tval(a.t)-tval(b.t));
-const itTitle=x=>`${esc(x.en||x.n)}${x.g?' ('+(x.g==='G'?'Girls':'Boys')+')':''}`;
+
+const ICONS=[[/പെൻസിൽ/,'✏️'],[/ജലച്ചായം/,'🎨'],[/എണ്ണച്ചായം/,'🖼️'],[/കാർട്ടൂൺ/,'🖍️'],[/കൊളാഷ്/,'✂️'],[/കവിതാരചന/,'🪶'],[/കഥാരചന/,'📖'],[/ഉപന്യാസ/,'📝'],[/ക്വിസ്|പ്രശ്നോത്തരി/,'❓'],[/തർജ്ജമ/,'🔤'],[/പദകേളി|പദപ്പയറ്റ്|സമസ്യാ/,'🧩'],[/കാപ്ഷൻ|സംഭാഷണം/,'💬'],[/പോസ്റ്റർ/,'🪧'],[/നിഘണ്ടു/,'📚'],[/സിദ്ധരൂപ/,'🗣️'],[/ഗദ്യ|പാഠകം/,'📜'],
+ [/കഥകളി സംഗീതം|ശാസ്ത്രീയ സംഗീതം|ഗാനാലാപനം/,'🎼'],[/കഥകളി|കൂടിയാട്ടം/,'🎭'],[/ഭരത|മോഹിനി|കുച്ചുപ്പുടി|കേരള നടനം/,'💃'],[/നാടോടി നൃത്തം/,'🪭'],[/സംഘനൃത്തം/,'👯'],[/തിരുവാതിര/,'🪔'],[/ഒപ്പന/,'👰'],[/മാർഗംകളി/,'🕯️'],[/കോൽക്കളി/,'🥢'],[/ദഫ്|അറബന/,'🪘'],[/പൂരക്കളി/,'🔥'],[/പരിചമുട്ട്/,'🛡️'],[/ചവിട്ടുനാടകം|യക്ഷഗാനം/,'👑'],[/മോണോ|നാടകം|സ്കിറ്റ്/,'🎭'],[/മൂകാഭിനയം/,'🤫'],[/മിമിക്രി/,'🎙️'],[/കഥാപ്രസംഗം/,'📣'],[/പ്രസംഗം|പ്രഭാഷണം/,'🎤'],[/അക്ഷരശ്ലോകം|കാവ്യകേളി/,'📿'],[/അഷ്ടപദി/,'🪷'],[/കഥ പറയൽ|കഥാകഥനം/,'📖'],[/പദ്യം/,'📜'],
+ [/ദേശഭക്തി|വന്ദേമാതരം/,'🇮🇳'],[/മാപ്പിളപ്പാട്ട്|അറബി ഗാനം/,'🌙'],[/ഗസൽ/,'🌹'],[/നാടൻപാട്ട്|വട്ടപ്പാട്ട്|വഞ്ചിപ്പാട്ട്/,'🌾'],[/സംഘഗാനം/,'🎶'],[/ലളിതഗാനം/,'🎵'],[/ബാന്റ്|നാദസ്വരം/,'🎺'],[/ചെണ്ട|പഞ്ചവാദ്യം|ട്രിപ്പിൾ/,'🥁'],[/തബല|മൃദംഗം|മദ്ദളം/,'🪘'],[/വയലിൻ|വൃന്ദവാദ്യം/,'🎻'],[/ഓടക്കുഴൽ/,'🪈'],[/ഗിത്താർ|ഗിറ്റാർ/,'🎸'],[/വീണ/,'🪕'],[/ക്ലാർനെറ്റ്/,'🎷'],[/കൂത്ത്/,'🎎'],[/തുള്ളൽ/,'🤹'],[/ഇരുള|പളിയ|പണിയ|മലപ്പുലയാട്ടം|മംഗലംകളി/,'🌿'],[/ഖുറാൻ/,'🕌'],[/മുഷാറ/,'🖋️']];
+const itEmoji=x=>{const n=(x&&x.n)||'';for(const [re,e] of ICONS)if(re.test(n))return e;return '🎭'};
+const icn=x=>`<span class="itic" aria-hidden="true">${itEmoji(x)}</span>`;
+const itTitle=x=>`${icn(x)}${esc(x.en||x.n)}${x.g?' ('+(x.g==='G'?'Girls':'Boys')+')':''}`;
 
 /* ================= ON STAGE NOW ================= */
 const OS={day:TODAY||1,mode:'detail'};
@@ -2382,7 +2395,7 @@ function findShow(){
   <div class="fith"><div><b>${itTitle(x)}</b><small>${FEST[x.fest]} · ${x.cat} · #${x.code}</small></div>${stPill(x)}</div>
   <div class="fitg"><div><small>${x.v==='os'?'Hall':'Stage'}</small><b class="big">${x.v==='os'?esc(x.room.split(' ')[0]):v.no}</b><span>${esc(v.n||'')}</span></div><div><small>Day</small><b class="big">${x.d}</b><span>${dML(x.d)} · ${DB_[x.d][2]}</span></div></div>
   <div class="fitg"><div><small>Time</small><b>${x.t}</b></div><div><small>Where</small><b class="sm">${esc(v.bl||'')}${x.room?' · റൂം '+esc(x.room):''}</b></div></div>
-  ${mine?`<div class="fwin">🏆 ${mine.pl&&PLC[mine.pl]?PLC[mine.pl][1]+' · ':''}${mine.gr?mine.gr+' Grade':''}${ELIG(mine,x)}<button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(mine.r||'')}|${esc(mine.n||'')}">🎨 Poster</button></div>`:''}
+  ${mine?`<div class="fwin">🏆 ${mine.pl===1?'🥇 First · ':''}${mine.gr?mine.gr+' Grade':''}${ELIG(mine,x)}<button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(mine.r||'')}|${esc(mine.n||'')}">🎨 Poster</button></div>`:''}
   <div class="fita"><button type="button" class="btn pri sm" style="--c:${v.c}" data-vp="${x.v}">${I.stage}${x.v==='os'?'Off-stage':'Stage '+v.no}</button><a class="btn ghost sm" href="${mapsDir(v.q||'')}" target="_blank" rel="noopener">${I.nav}Navigate</a></div></article>`}).join('')||'<div class="empty">ഇനങ്ങൾ ചേർത്തിട്ടില്ല</div>'}`;
 }
 
@@ -2396,7 +2409,7 @@ function renderResultsK(){
  const L=resItems(RS.fest,RS.cat).filter(x=>!RS.q||String(x.code).startsWith(RS.q)||(x.en||'').toLowerCase().includes(RS.q.toLowerCase())||x.n.includes(RS.q));
  const out=L.filter(x=>resOf(x.code)),wait=L.filter(x=>!resOf(x.code));
  const pdfs=Object.entries(ST.rpdfs||{}).filter(([k])=>k.startsWith(RS.fest+'_')&&(RS.cat==='ALL'||k===RS.fest+'_'+RS.cat));
- const rrow=x=>{const r=resOf(x.code);const top=r?(r.rows||[]).find(w=>w.pl===1)||null:null;return `<button type="button" class="rrow${r?'':' wait'}" data-res="${x.code}"><span class="rc">${x.code}</span><span class="rn"><b>${itTitle(x)} <em>${x.cat}</em></b><small>${r?(top?`🥇 ${esc(top.n||'')} · ${esc(top.s||'')}`:'Results out'):'Results awaited'}</small></span><span class="ch">›</span></button>`};
+ const rrow=x=>{const r=resOf(x.code);const top=r?(r.rows||[]).find(w=>w.pl===1)||null:null;return `<button type="button" class="rrow${r?'':' wait'}" data-res="${x.code}"><span class="rc">${x.code}</span><span class="rn"><b>${itTitle(x)} <em>${x.cat}</em></b><small>${r?(top?`🥇 First: ${esc(top.n||'')} · ${esc(top.s||'')}${x.cat!=='UP'?' · ✔ Eligible':''}`:'Results out'):'Results awaited'}</small></span><span class="ch">›</span></button>`};
  scr('results').innerHTML=`<div class="rsearch"><div class="rsh">${I.search2}<div><b>Find a result by item code or name</b><small>സമയക്രമത്തിലെ ഇനം കോഡ് അല്ലെങ്കിൽ പേര് നൽകുക</small></div></div>
   <div class="fbox">#<input id="rq" type="search" placeholder="e.g. 631 or Mono Act" value="${esc(RS.q)}" aria-label="ഇനം തിരയുക"></div>
   <div class="rtry">Try: ${[631,301,944].map(c=>`<button type="button" class="chip" data-rq="${c}" style="--c:#d68a00"><i></i>${c}</button>`).join('')}</div></div>
@@ -2415,7 +2428,7 @@ function openRes(code){
  const rows=r?(r.rows||[]).slice().sort((a,b)=>(a.pl||9)-(b.pl||9)||('ABC'.indexOf(a.gr||'Z')-'ABC'.indexOf(b.gr||'Z'))):[];
  openSheet(`<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>
  <div class="sbanner" style="--c:#d68a00"><span class="mchip"><i>${I.trophy}</i>#${x.code} · ${FEST[x.fest]} · ${catL(x)}</span><h3>${itTitle(x)}</h3><p style="margin:2px 0 0;opacity:.9">${esc(x.n)}</p></div>
- ${rows.length?`<div class="wlist">${rows.map((w,i)=>`<div class="wrow" style="--i:${i}"><span class="wm">${w.pl===1?'🥇':'<i class="wdot"></i>'}</span><div class="wi"><b>${esc(w.n||'')}</b><small>${esc(w.s||'')}${w.sd?' · '+esc(sdML(w.sd)):''}${w.r?' · Reg '+esc(w.r):''}</small>${ELIG(w,x)}</div><span class="gchip g-${w.gr||'x'}">${w.gr||'—'}</span><button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(w.r||'')}|${esc(w.n||'')}|${i}">🎨 Poster</button></div>`).join('')}</div>
+ ${rows.length?`<div class="wlist">${rows.map((w,i)=>`<div class="wrow${w.pl===1?' w1':''}" style="--i:${i}"><span class="wm">${w.pl===1?'🥇':'<i class="wdot"></i>'}</span><div class="wi">${FIRSTB(w)}<b>${esc(w.n||'')}</b><small>${esc(w.s||'')}${w.sd?' · '+esc(sdML(w.sd)):''}${w.r?' · Reg '+esc(w.r):''}</small></div><span class="gchip g-${w.gr||'x'}">${w.gr||'—'}</span><button type="button" class="btn pri sm" style="--c:#e0137c" data-pst="${x.code}|${esc(w.r||'')}|${esc(w.n||'')}|${i}">🎨 Poster</button>${ELIG(w,x)}</div>`).join('')}</div>
  <p class="note">"Poster" അമർത്തിയാൽ പേര്, ഗ്രേഡ്, സ്കൂൾ, ഉപജില്ല എന്നിവ സ്വയം ചേർന്ന പോസ്റ്റർ തുറക്കും — ഫോട്ടോ മാത്രം ചേർത്ത് ഡൗൺലോഡ് ചെയ്യാം.</p>`:`<div class="empty">ഫലം പ്രസിദ്ധീകരിച്ചിട്ടില്ല · Results awaited</div>`}
  ${(ST.rpdfs||{})['i'+x.code]?`<a class="btn ghost" style="width:100%;margin-bottom:10px" href="${esc(ST.rpdfs['i'+x.code].url)}" target="_blank" rel="noopener">${I.pdf}Result PDF</a>`:''}
  <div class="rows" style="--c:${v.c}"><div class="rw"><span class="ri">${I.stage}</span><div><small>വേദി · സമയം</small><b>${esc(v.short||'')} · ${dML(x.d)} · ${x.t}</b></div></div></div>`);
@@ -2466,7 +2479,7 @@ function renderOffstage(){
  scr('offstage').innerHTML=`${head('#0f6a72',I.pen,'Off-stage halls','രചനാ മത്സര ഹാളുകൾ','ഡിസംബർ 1 ചൊവ്വ · സേക്രഡ് ഹാർട്ട് HSS, തലശ്ശേരി · '+keys.length+' ഹാളുകൾ · '+its.length+' ഇനങ്ങൾ')}
  <a class="btn pri" style="--c:#0f6a72;margin-bottom:14px" href="${mapsDir(v.q||'Sacred Heart Girls Higher Secondary School Thalassery')}" target="_blank" rel="noopener">${I.nav}Navigate · Sacred Heart HSS</a>
  <div class="hgrid2">${keys.map((k,i)=>{const L=rooms[k].sort((a,b)=>tval(a.t)-tval(b.t));const m=k.match(/^(\d+(?:\s*&\s*\d+)?)\s*-?\s*(.*)$/)||[k,k,''];return `<article class="hall" style="--i:${i}"><div class="hh"><span class="hn"><small>HALL</small>${esc(m[1])}</span><div><b>റൂം ${esc(m[1])}</b><small>${esc(m[2]||'സേക്രഡ് ഹാർട്ട് HSS')}</small></div></div>
-  ${L.map(x=>`<button type="button" class="hrow" data-it="${x.id}"><span class="t">${x.t.replace(' PM',' pm').replace(' AM',' am')}</span><span class="n"><b>${esc(x.n)}</b><small>#${x.code} · ${x.cat} · ${esc(x.en)}</small></span>${stPill(x)}</button>`).join('')}</article>`}).join('')}</div>`;
+  ${L.map(x=>`<button type="button" class="hrow" data-it="${x.id}"><span class="t">${x.t.replace(' PM',' pm').replace(' AM',' am')}</span><span class="n"><b>${icn(x)}${esc(x.n)}</b><small>#${x.code} · ${x.cat} · ${esc(x.en)}</small></span>${stPill(x)}</button>`).join('')}</article>`}).join('')}</div>`;
 }
 
 /* ================= FOOTER ANNOUNCEMENT TICKER ================= */
@@ -2769,7 +2782,7 @@ function stagePanel(){
  el.innerHTML=`<div class="spanel" style="--c:${v.c}"><div class="sph"><span class="osn" style="--c:${v.c}"><small>STAGE</small>${v.no}</span><div><h3>${esc(v.n)}</h3><p>${esc(v.bl)}</p></div></div>
  <h4 class="fsh" style="margin-top:0">📅 തീയതി തിരഞ്ഞെടുക്കുക</h4>
  <div class="sdates">${DAYS.map(([d,w,e])=>{const n=ITEMS.filter(x=>x.v===SG.v&&x.d===d).length;return `<button type="button" data-sgd="${d}" class="${SG.d===d?'on':''}"${n?'':' disabled'}><small>${e.toUpperCase()}</small><b>${d}</b><em>${n?n+' ഇനം':'—'}</em></button>`}).join('')}</div>
- ${SG.d!=null?`<h4 class="fsh">${dML(SG.d)} · ${DB_[SG.d][1]} <em>${its.length}</em></h4><div class="sitems">${its.map((x,i)=>`<button type="button" class="osrow" data-it="${x.id}" style="--i:${i}"><span class="t">${x.t}</span><span class="n"><b>${esc(x.n)} <span class="lvb">${catML(x)}</span></b><small>#${x.code} · ${itTitle(x)}</small></span>${stPill(x)}</button>`).join('')}</div>
+ ${SG.d!=null?`<h4 class="fsh">${dML(SG.d)} · ${DB_[SG.d][1]} <em>${its.length}</em></h4><div class="sitems">${its.map((x,i)=>`<button type="button" class="osrow" data-it="${x.id}" style="--i:${i}"><span class="t">${x.t}</span><span class="n"><b>${icn(x)}${esc(x.n)} <span class="lvb">${catML(x)}</span></b><small>#${x.code} · ${esc(x.en)}</small></span>${stPill(x)}</button>`).join('')}</div>
  <a class="btn pri" style="--c:${v.c};width:100%;margin-top:12px" href="${mapsDir(v.q)}" target="_blank" rel="noopener">${I.nav}Navigate</a>`:'<p class="note">മുകളിലെ തീയതിയിൽ തൊടുക.</p>'}</div>`;
 }
 document.addEventListener('click',e=>{
