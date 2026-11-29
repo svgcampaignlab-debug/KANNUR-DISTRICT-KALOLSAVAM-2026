@@ -1426,7 +1426,7 @@ body.has-ft #app{padding-bottom:calc(var(--tabH) + 64px)}
 
 <script data-se>
 /* ===== ക്രമീകരണം: Google Apps Script വെബ് ആപ്പ് URL താഴെ ഉദ്ധരണിക്കുള്ളിൽ ചേർക്കുക ===== */
-window.KX_API_URL = window.KX_API_URL || "";
+window.KX_API_URL = window.KX_API_URL || "https://script.google.com/macros/s/AKfycbwAXmvUqQMLp7xZuL6Om7IEvPTwLm-5Kfw-1p_LAFYnU3ii1edOTgm0bDI4Y6Bbt2260Q/exec";
 </script>
 <script data-se>
 /* make sure the phone uses device width (some hosts drop the head) */
@@ -1971,7 +1971,7 @@ function srcKey(){return MODE==='remote'?'kx_cache':'kx_demo'}
 applyData(ls.get(srcKey())||{},true);
 async function fetchRemote(){
  if(MODE!=='remote')return;
- try{const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.data){ls.set('kx_cache',j.data);applyData(j.data)}}catch(_){}
+ try{const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.data){NET_OK=true;ls.set('kx_cache',j.data);applyData(j.data)}}catch(_){NET_OK=false}
 }
 async function post(body){
  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
@@ -1979,11 +1979,11 @@ async function post(body){
 }
 function adminPw(){try{return sessionStorage.getItem('kx_pw')||ADM.pw||''}catch(_){return ADM.pw||''}}
 async function saveKey(key,value){
- ST[key]=value;
+ const prev=ST[key];ST[key]=value;
  const all={};KEYS.forEach(k=>all[k]=ST[k]);
  if(MODE==='remote'){
-  const j=await post({pw:adminPw(),action:'set',key,value});
-  if(!j||!j.ok)throw new Error(j&&j.err==='pw'?'പാസ്‌വേഡ് തെറ്റാണ്':'സേവ് ചെയ്യാനായില്ല');
+  let j=null;try{j=await post({pw:adminPw(),action:'set',key,value})}catch(_){ST[key]=prev;throw new Error('സെർവറുമായി ബന്ധപ്പെടാനായില്ല — ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക. മാറ്റം സേവ് ആയിട്ടില്ല.')}
+  if(!j||!j.ok){ST[key]=prev;throw new Error(j&&j.err==='pw'?'പാസ്‌വേഡ് തെറ്റാണ്':j&&j.err==='key'?'Apps Script-ൽ പുതിയ Code.gs ഇട്ട് New version ആയി Deploy ചെയ്യുക':'സേവ് ചെയ്യാനായില്ല')}
   ls.set('kx_cache',all);
  }else{
   if(!ls.set('kx_demo',all))throw new Error('ഈ ബ്രൗസറിൽ സ്ഥലം തീർന്നു (ഡെമോ മോഡ്)');
@@ -2000,7 +2000,8 @@ async function uploadImage(file){
  }
  return resizeImg(file,700,.72);
 }
-if(MODE==='remote'){fetchRemote();setInterval(fetchRemote,30000)}
+let NET_OK=null;
+if(MODE==='remote'){fetchRemote();setInterval(()=>{if(!document.hidden)fetchRemote()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchRemote()});addEventListener('focus',fetchRemote);addEventListener('online',fetchRemote)}
 function refreshUI(){
  if(typeof cur==='undefined'||!cur)return;
  if(typeof renderFootTicker==='function')renderFootTicker();
@@ -2275,7 +2276,7 @@ function renderAdmin(){
   <div class="smentry"><span>🎙️</span><div><b>Stage Manager</b><small>വേദിയിലെ മത്സരങ്ങൾ ആരംഭിച്ചതും പൂർത്തിയായതും രേഖപ്പെടുത്താൻ</small></div><button type="button" class="btn pri" style="--c:#e0412b" data-go="stagemgr">Stage Manager ›</button></div>`;
   $('#alf').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#apw').value.trim();const er=$('#aerr');er.hidden=true;
    let ok=false;
-   if(MODE==='remote'){try{const j=await post({pw,action:'check'});ok=!!(j&&j.ok)}catch(_){er.textContent='സെർവറുമായി ബന്ധപ്പെടാനായില്ല';er.hidden=false;return}}
+   if(MODE==='remote'){try{const j=await post({pw,action:'check'});ok=!!(j&&j.ok)}catch(_){er.innerHTML='സെർവറുമായി ബന്ധപ്പെടാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.<br><small>claude.ai-യിലെ പ്രിവ്യൂവിൽ നിന്ന് സെർവറിലേക്ക് എത്താനാവില്ല — WordPress പേജിലെ ആപ്പിൽ നിന്ന് അഡ്മിൻ ചെയ്യുക.</small>';er.hidden=false;return}}
    else ok=h6(pw)===PW_H;
    if(!ok){er.textContent='പാസ്‌വേഡ് തെറ്റാണ്';er.hidden=false;return}
    ADM.ok=true;ADM.pw=pw;try{sessionStorage.setItem('kx_adm','1');sessionStorage.setItem('kx_pw',pw)}catch(_){}
