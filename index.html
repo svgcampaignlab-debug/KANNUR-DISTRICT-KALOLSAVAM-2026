@@ -1287,6 +1287,9 @@ body.has-ft #app{padding-bottom:calc(var(--tabH) + 64px)}
 .kt td.n{font-family:var(--en);font-weight:800;text-align:right;white-space:nowrap}
 .kt tr.k1 td{background:#fff7dc}.kt tr.k2 td{background:#f3f5f8}.kt tr.k3 td{background:#fdf0e6}
 .kt tr:nth-child(even):not(.k1):not(.k2):not(.k3) td{background:#fbfcfd}
+.kgo{display:block;text-decoration:none;color:inherit}
+.kbig{display:flex;justify-content:center;align-items:center;padding:16px;border-radius:18px;background:linear-gradient(135deg,#b3261e,#7a1712);color:#fff;font-family:var(--ml-d);font-weight:800;font-size:18px;box-shadow:0 12px 24px rgba(179,38,30,.3)}
+.knote{display:block;margin-top:8px;font-family:var(--ml-d);color:var(--muted);font-size:12.5px;text-align:center}
 /* footer credit */
 .katf{display:flex;justify-content:center;margin:34px 0 0;padding:0 4px}
 .katf .kin{display:flex;align-items:center;gap:12px;max-width:100%;padding:10px 18px 10px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
@@ -2498,11 +2501,12 @@ const FICON={gen:'🎭',ar:'🌙',sk:'🪔'};
 function resItems(fest,cat){return ITEMS.filter(x=>(fest==='all'||x.fest===fest)&&(cat==='ALL'||x.cat===cat)).sort((a,b)=>a.code-b.code)}
 const KITE_DEF='https://ulsavam.kite.kerala.gov.in/2026/kalolsavam-district-2026/index.php/home/districtHome/R0hKV0NVM1BiRGd2OGM5U1Z3YloyZz09';
 const KITE_URL=()=>String((ST.settings||{}).kiteUrl||KITE_DEF).trim();
-let KITE_SHOW=true;
-function kiteCard(){const u=KITE_URL();return `<div class="kcard"><div class="kch"><span class="kci">🏛️</span><div><b>Official Results</b><small>KITE ഉത്സവം · കണ്ണൂർ റവന്യൂ ജില്ല കലോത്സവം 2026</small></div></div>
- <div class="kcb"><button type="button" class="btn pri sm" style="--c:#0f6a72" id="kitet">${KITE_SHOW?'▲ ചുരുക്കുക':'▼ ഇവിടെ തുറക്കുക'}</button><a class="btn pri sm" style="--c:#b3261e" href="${esc(u)}" target="_blank" rel="noopener">പുതിയ ടാബിൽ ↗</a><a class="btn ghost sm" href="#points">📊 Points</a></div>
- ${KITE_SHOW?`<div class="kfw"><div class="pfload" id="kload"><span class="spin"></span>ഔദ്യോഗിക ഫലം ലോഡ് ചെയ്യുന്നു…</div><iframe id="kitef" src="${esc(u)}" title="KITE ഉത്സവം ഔദ്യോഗിക ഫലം" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe></div><p class="note">പേജ് ഇവിടെ തുറക്കുന്നില്ലെങ്കിൽ "പുതിയ ടാബിൽ" അമർത്തുക.</p>`:''}</div>`}
-function bindKite(){const t=$('#kitet');if(t)t.onclick=()=>{KITE_SHOW=!KITE_SHOW;renderResultsK()};const f=$('#kitef');if(f)f.addEventListener('load',()=>{const l=$('#kload');l&&l.remove()})}
+function kiteCard(){const u=KITE_URL();return `<a class="kcard kgo" href="${esc(u)}" target="_blank" rel="noopener"><div class="kch"><span class="kci">🏛️</span><div><b>Official Results</b><small>KITE ഉത്സവം · കണ്ണൂർ റവന്യൂ ജില്ല കലോത്സവം 2026</small></div></div>
+ <span class="kbig">ഔദ്യോഗിക ഫലം തുറക്കുക ↗</span><small class="knote">ഫലങ്ങൾ KITE ഉത്സവം വെബ്സൈറ്റിൽ പുതിയ ടാബിൽ തുറക്കും. ആപ്പിലേക്ക് തിരികെ വരാൻ ആ ടാബ് അടയ്ക്കുക.</small></a>
+`}
+function bindKite(){}
+/* Results tile / tab → open the official KITE results page straight away */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#results"],a[href="#points"],[data-tab="results"]');if(!a)return;try{window.open(KITE_URL(),'_blank','noopener')}catch(_){}} ,true);
 function renderResultsK(){
  const all=ITEMS.filter(x=>resOf(x.code));const latest=all.slice().sort((a,b)=>(resOf(b.code).ts||0)-(resOf(a.code).ts||0)).slice(0,6);
  const cats=RS.fest==='gen'?['ALL','UP','HS','HSS']:['ALL','UP','HS'];if(!cats.includes(RS.cat))RS.cat='ALL';
@@ -2574,7 +2578,7 @@ function renderPoints(){
  const {L,out,tot}=pointRows();const top=L.slice(0,5);const mx=Math.max(1,...top.map(a=>a.p));
  const podOrder=[3,1,0,2,4].filter(i=>top[i]);const colr=['#f0b429','#9aa5b1','#d08a4c','#5b8def','#2ec4b6'];
  const chips=a=>`<span class="gchip g-A">A ${a.A}</span><span class="gchip g-B">B ${a.B}</span><span class="gchip g-C">C ${a.C}</span>`;
- scr('points').innerHTML=`${kitePointsHTML()}<h4 class="fsh" style="margin-top:20px">📊 ആപ്പിൽ ചേർത്ത ഫലങ്ങളിൽ നിന്ന്</h4><div class="ptabs">${[['all','Overall'],['gen','General'],['ar','Arabic'],['sk','Sanskrit']].map(([k,n])=>`<button type="button" data-pf="${k}" class="${PT.fest===k?'on':''}">${k==='all'?'🏆 ':FICON[k]+' '}${n}</button>`).join('')}</div>
+ scr('points').innerHTML=`${kiteCard().replace('Official Results','Official Points Table').replace('ഔദ്യോഗിക ഫലം തുറക്കുക','ഔദ്യോഗിക പോയിന്റ് നില തുറക്കുക')}<div style="height:14px"></div>${kitePointsHTML()}<h4 class="fsh" style="margin-top:20px">📊 ആപ്പിൽ ചേർത്ത ഫലങ്ങളിൽ നിന്ന്</h4><div class="ptabs">${[['all','Overall'],['gen','General'],['ar','Arabic'],['sk','Sanskrit']].map(([k,n])=>`<button type="button" data-pf="${k}" class="${PT.fest===k?'on':''}">${k==='all'?'🏆 ':FICON[k]+' '}${n}</button>`).join('')}</div>
  <div class="seg"><button type="button" data-pb="sd" class="${PT.by==='sd'?'on':''}">By sub-district</button><button type="button" data-pb="school" class="${PT.by==='school'?'on':''}">By school</button></div>
  <div class="seg sm">${cats.map(c=>`<button type="button" data-pc="${c}" class="${PT.cat===c?'on':''}">${c==='ALL'?'All':c}</button>`).join('')}</div>
  <div class="rprog"><span>${out} of ${tot} results out</span><i style="--p:${Math.round(out/Math.max(1,tot)*100)}%"></i></div>
