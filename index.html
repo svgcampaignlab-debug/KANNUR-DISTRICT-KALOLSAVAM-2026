@@ -1272,6 +1272,21 @@ body.has-ft #app{padding-bottom:calc(var(--tabH) + 64px)}
 .fcr i[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}.fcr i[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}.fcr i[data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}.fcr i[data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}
 #fcrop[hidden]{display:none}
 .nwpv{display:block;max-width:100%;max-height:200px;margin:0 auto 10px;border-radius:10px;box-shadow:var(--sh)}
+.kcard,.kpts{padding:14px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2);border-top:5px solid #0f6a72}
+.kch{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.kci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(145deg,#e6f4f5,#c7e6e8)}
+.kch b{display:block;font-family:var(--en);font-weight:900;font-size:18px;color:#0a2f3a}
+.kch small{font-family:var(--ml-d);color:var(--muted);font-size:12.5px}
+.kcb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.kfw{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);height:min(78vh,820px);background:#f6f8f9}
+.kfw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.ktw{overflow:auto;max-height:70vh;border-radius:16px;border:1px solid var(--line)}
+.kt{width:100%;border-collapse:collapse;font-family:var(--en);font-size:13.5px}
+.kt th{position:sticky;top:0;background:#0a2f3a;color:#fff;font-weight:800;text-align:left;padding:9px 10px;white-space:nowrap}
+.kt td{padding:9px 10px;border-top:1px solid var(--line);font-family:var(--ml-d)}
+.kt td.n{font-family:var(--en);font-weight:800;text-align:right;white-space:nowrap}
+.kt tr.k1 td{background:#fff7dc}.kt tr.k2 td{background:#f3f5f8}.kt tr.k3 td{background:#fdf0e6}
+.kt tr:nth-child(even):not(.k1):not(.k2):not(.k3) td{background:#fbfcfd}
 /* footer credit */
 .katf{display:flex;justify-content:center;margin:34px 0 0;padding:0 4px}
 .katf .kin{display:flex;align-items:center;gap:12px;max-width:100%;padding:10px 18px 10px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
@@ -1426,7 +1441,7 @@ body.has-ft #app{padding-bottom:calc(var(--tabH) + 64px)}
 
 <script data-se>
 /* ===== ക്രമീകരണം: Google Apps Script വെബ് ആപ്പ് URL താഴെ ഉദ്ധരണിക്കുള്ളിൽ ചേർക്കുക ===== */
-window.KX_API_URL = window.KX_API_URL || "https://script.google.com/macros/s/AKfycbwAXmvUqQMLp7xZuL6Om7IEvPTwLm-5Kfw-1p_LAFYnU3ii1edOTgm0bDI4Y6Bbt2260Q/exec";
+window.KX_API_URL = window.KX_API_URL || "https://script.google.com/macros/s/AKfycbxx0f5EcUIaDvCUB1WbbAOc89bnNuN9xZQLrX4IicztJmMnxPrVN4w4yqqNGF0dtfeV5g/exec";
 </script>
 <script data-se>
 /* make sure the phone uses device width (some hosts drop the head) */
@@ -1947,9 +1962,9 @@ const GAL=[['kb1','കവർ പേജ് · കണ്ണൂർ റവന്യ�
 /* ================= DATA STORE ================= */
 const API=(()=>{try{return String(window.KX_API_URL||(window.parent!==window&&window.parent.KX_API_URL)||'').trim()}catch(_){return String(window.KX_API_URL||'').trim()}})();
 const MODE=API?'remote':'demo';
-const KEYS=['notices','contests','photos','media','vehicles','contacts','schedule','venues','guides','orgs','settings','results','regs','status','rpdfs','committees'];
+const KEYS=['notices','contests','photos','media','vehicles','contacts','schedule','venues','guides','orgs','settings','results','regs','status','rpdfs','committees','kite'];
 const clone=o=>JSON.parse(JSON.stringify(o));
-const DEF={notices:[{uid:'n0',text:'കണ്ണൂർ റവന്യൂ ജില്ല സ്കൂൾ കലോത്സവം ഡിസംബർ 1 മുതൽ 5 വരെ തലശ്ശേരിയിൽ. രജിസ്ട്രേഷൻ നവംബർ 28 ഉച്ചയ്ക്ക് 2 മണിക്ക് ഗവ. ബ്രണ്ണൻ HSS-ൽ.',on:'yes',imp:'yes',ts:Date.parse('2026-11-28T10:00:00+05:30')}],contests:[],photos:[],media:[],vehicles:[],contacts:[],schedule:ITEMS_DEF,venues:V_DEF.map(v=>({...v,uid:v.id})),guides:G_DEF,orgs:ORG_DEF,settings:{posterUrl:''},results:{},regs:[],status:{},rpdfs:{},committees:[{"uid": "L0", "k": "lead", "c": "ചെയർമാൻ", "ch": "ശ്രീ. കാരായി രാജൻ", "chr": "എം.എൽ.എ", "cv": "", "ph": ""}, {"uid": "L1", "k": "lead", "c": "വർക്കിംഗ് ചെയർമാൻ", "ch": "ശ്രീ. കാരായി ചന്ദ്രശേഖരൻ", "chr": "ചെയർപേഴ്സൺ, തലശ്ശേരി നഗരസഭ", "cv": "", "ph": ""}, {"uid": "L2", "k": "lead", "c": "ജനറൽ കൺവീനർ", "ch": "ശ്രീമതി. ഷൈനി.ഡി", "chr": "വിദ്യാഭ്യാസ ഉപഡയറക്ടർ, കണ്ണൂർ", "cv": "", "ph": ""}, {"uid": "C0", "k": "com", "c": "സ്വീകരണം", "ch": "ശ്രീമതി. ടി.വി റാഷിദ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. റഫീഖ് കാരക്കണ്ടി", "ph": "9446255125"}, {"uid": "C1", "k": "com", "c": "പ്രോഗ്രാം", "ch": "ശ്രീമതി. രമ്യ.വി.എ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. യു.കെ ബാലചന്ദ്രൻ", "ph": "9496834841"}, {"uid": "C2", "k": "com", "c": "ഭക്ഷണം", "ch": "ശ്രീ. സി.ഒ.ടി ഷബീർ", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. കെ.സി സുധീർ", "ph": "9446958884"}, {"uid": "C3", "k": "com", "c": "സ്റ്റേജ് & പന്തൽ", "ch": "ശ്രീമതി. സ്മിത.എം.വി", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. രാധാകൃഷ്ണൻ.വി", "ph": "9496360562"}, {"uid": "C4", "k": "com", "c": "ലൈറ്റ് & സൗണ്ട്", "ch": "ശ്രീമതി. ഷാലിമ.എം.എ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. സഹീർ.പി.വി", "ph": "9947320588"}, {"uid": "C5", "k": "com", "c": "ട്രോഫി", "ch": "ശ്രീമതി. ശ്രീജ മഠത്തിൽ", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) കണ്ണൂർ കോർപ്പറേഷൻ", "cv": "ശ്രീ. സായന്ത്.കെ.പി", "ph": "8086180303"}, {"uid": "C6", "k": "com", "c": "വെൽഫെയർ", "ch": "ശ്രീ. പി.പി അജിത്ത് കുമാർ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ഷെജു.കെ", "ph": "9447756983"}, {"uid": "C7", "k": "com", "c": "നിയമപാലനം", "ch": "ശ്രീ. ഹെൻറി ആന്റണി", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. പി.പി ഉദയകുമാർ", "ph": "9446437391"}, {"uid": "C8", "k": "com", "c": "മീഡിയ", "ch": "അഡ്വ. മിലി ചന്ദ്ര", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ഷാജി.സി", "ph": "9495458931"}, {"uid": "C9", "k": "com", "c": "പബ്ലിസിറ്റി", "ch": "ശ്രീ. പ്രശാന്തൻ.സി", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ഷക്കീർ.സി.കെ", "ph": "9744551175"}, {"uid": "C10", "k": "com", "c": "ഗ്രീൻ പ്രോട്ടോക്കോൾ", "ch": "ശ്രീ. അഷ്റഫ്.കെ", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. സമീർ.യു.കെ", "ph": "7510337918"}, {"uid": "C11", "k": "com", "c": "അക്കോമഡേഷൻ", "ch": "ശ്രീ. റഹിം.എം", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ജസ്റ്റിൻ ജയകുമാർ", "ph": "9496145347"}, {"uid": "C12", "k": "com", "c": "രജിസ്ട്രേഷൻ", "ch": "ശ്രീ. ടി.പി അബ്ദുറഹിമാൻ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. സുനീർ.ടി.കെ", "ph": "9447931207"}, {"uid": "C13", "k": "com", "c": "സാംസ്കാരികം", "ch": "ശ്രീമതി. ഷർമിള.എ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. രാജേഷ്.കെ", "ph": "9746431810"}, {"uid": "C14", "k": "com", "c": "ഗതാഗതം", "ch": "ശ്രീമതി. ഷംസീന.എം.കെ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. വിപിൻ കുമാർ.പി.കെ", "ph": "9037135499"}]};
+const DEF={notices:[{uid:'n0',text:'കണ്ണൂർ റവന്യൂ ജില്ല സ്കൂൾ കലോത്സവം ഡിസംബർ 1 മുതൽ 5 വരെ തലശ്ശേരിയിൽ. രജിസ്ട്രേഷൻ നവംബർ 28 ഉച്ചയ്ക്ക് 2 മണിക്ക് ഗവ. ബ്രണ്ണൻ HSS-ൽ.',on:'yes',imp:'yes',ts:Date.parse('2026-11-28T10:00:00+05:30')}],contests:[],photos:[],media:[],vehicles:[],contacts:[],schedule:ITEMS_DEF,venues:V_DEF.map(v=>({...v,uid:v.id})),guides:G_DEF,orgs:ORG_DEF,settings:{posterUrl:''},results:{},regs:[],status:{},rpdfs:{},committees:[{"uid": "L0", "k": "lead", "c": "ചെയർമാൻ", "ch": "ശ്രീ. കാരായി രാജൻ", "chr": "എം.എൽ.എ", "cv": "", "ph": ""}, {"uid": "L1", "k": "lead", "c": "വർക്കിംഗ് ചെയർമാൻ", "ch": "ശ്രീ. കാരായി ചന്ദ്രശേഖരൻ", "chr": "ചെയർപേഴ്സൺ, തലശ്ശേരി നഗരസഭ", "cv": "", "ph": ""}, {"uid": "L2", "k": "lead", "c": "ജനറൽ കൺവീനർ", "ch": "ശ്രീമതി. ഷൈനി.ഡി", "chr": "വിദ്യാഭ്യാസ ഉപഡയറക്ടർ, കണ്ണൂർ", "cv": "", "ph": ""}, {"uid": "C0", "k": "com", "c": "സ്വീകരണം", "ch": "ശ്രീമതി. ടി.വി റാഷിദ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. റഫീഖ് കാരക്കണ്ടി", "ph": "9446255125"}, {"uid": "C1", "k": "com", "c": "പ്രോഗ്രാം", "ch": "ശ്രീമതി. രമ്യ.വി.എ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. യു.കെ ബാലചന്ദ്രൻ", "ph": "9496834841"}, {"uid": "C2", "k": "com", "c": "ഭക്ഷണം", "ch": "ശ്രീ. സി.ഒ.ടി ഷബീർ", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. കെ.സി സുധീർ", "ph": "9446958884"}, {"uid": "C3", "k": "com", "c": "സ്റ്റേജ് & പന്തൽ", "ch": "ശ്രീമതി. സ്മിത.എം.വി", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. രാധാകൃഷ്ണൻ.വി", "ph": "9496360562"}, {"uid": "C4", "k": "com", "c": "ലൈറ്റ് & സൗണ്ട്", "ch": "ശ്രീമതി. ഷാലിമ.എം.എ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. സഹീർ.പി.വി", "ph": "9947320588"}, {"uid": "C5", "k": "com", "c": "ട്രോഫി", "ch": "ശ്രീമതി. ശ്രീജ മഠത്തിൽ", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) കണ്ണൂർ കോർപ്പറേഷൻ", "cv": "ശ്രീ. സായന്ത്.കെ.പി", "ph": "8086180303"}, {"uid": "C6", "k": "com", "c": "വെൽഫെയർ", "ch": "ശ്രീ. പി.പി അജിത്ത് കുമാർ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ഷെജു.കെ", "ph": "9447756983"}, {"uid": "C7", "k": "com", "c": "നിയമപാലനം", "ch": "ശ്രീ. ഹെൻറി ആന്റണി", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. പി.പി ഉദയകുമാർ", "ph": "9446437391"}, {"uid": "C8", "k": "com", "c": "മീഡിയ", "ch": "അഡ്വ. മിലി ചന്ദ്ര", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ഷാജി.സി", "ph": "9495458931"}, {"uid": "C9", "k": "com", "c": "പബ്ലിസിറ്റി", "ch": "ശ്രീ. പ്രശാന്തൻ.സി", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ഷക്കീർ.സി.കെ", "ph": "9744551175"}, {"uid": "C10", "k": "com", "c": "ഗ്രീൻ പ്രോട്ടോക്കോൾ", "ch": "ശ്രീ. അഷ്റഫ്.കെ", "chr": "ചെയർപേഴ്സൺ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. സമീർ.യു.കെ", "ph": "7510337918"}, {"uid": "C11", "k": "com", "c": "അക്കോമഡേഷൻ", "ch": "ശ്രീ. റഹിം.എം", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. ജസ്റ്റിൻ ജയകുമാർ", "ph": "9496145347"}, {"uid": "C12", "k": "com", "c": "രജിസ്ട്രേഷൻ", "ch": "ശ്രീ. ടി.പി അബ്ദുറഹിമാൻ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. സുനീർ.ടി.കെ", "ph": "9447931207"}, {"uid": "C13", "k": "com", "c": "സാംസ്കാരികം", "ch": "ശ്രീമതി. ഷർമിള.എ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. രാജേഷ്.കെ", "ph": "9746431810"}, {"uid": "C14", "k": "com", "c": "ഗതാഗതം", "ch": "ശ്രീമതി. ഷംസീന.എം.കെ", "chr": "മെമ്പർ (സ്റ്റാൻഡിങ് കമ്മിറ്റി) തലശ്ശേരി നഗരസഭ", "cv": "ശ്രീ. വിപിൻ കുമാർ.പി.കെ", "ph": "9037135499"}],kite:null};
 const ST={};let MIG=false;
 /* programme-committee venue changes (28 Nov 2026) applied to any saved copy */
 const CHG={810:[5,'v18',2,'v19'],811:[5,'v18',2,'v19'],505:[5,'v18',2,'v19'],805:[5,'v18',2,'v19'],664:[1,'v10',1,'v12'],995:[1,'v10',1,'v12'],919:[1,'v12',1,'v10'],616:[1,'v12',1,'v10'],619:[1,'v12',1,'v10'],918:[1,'v12',1,'v10'],613:[1,'v12',1,'v10'],920:[1,'v12',1,'v10']};
@@ -2265,7 +2280,7 @@ const AF={
  venues:{t:'വേദികൾ',ic:'stage',sum:x=>(x.no&&x.no!=='★'?x.no+'. ':'')+x.n,sub:x=>x.bl||'',f:[['no','വേദി നമ്പർ','text','ഉദാ: 15'],['n','വേദിയുടെ പേര്','text','',1],['bl','കെട്ടിടം / സ്ഥലം','text',''],['short','ചുരുക്കപ്പേര്','text','ഉദാ: വേദി 15'],['q','Google Maps തിരയൽ','text','സ്ഥലത്തിന്റെ പേര്, Thalassery'],['note','കുറിപ്പ്','text',''],['c','നിറം','color','#0f6a72']]},
  guides:{t:'പൊതുനിർദ്ദേശങ്ങൾ',ic:'flag',sum:x=>x.text,f:[['text','നിർദ്ദേശം','textarea','',1]]},
  orgs:{t:'സംഘാടകർ',ic:'users',sum:x=>x.name,sub:x=>`${x.role||''} ${x.phone?fmt(x.phone):''}`,f:[['name','പേര്','text','',1],['role','ചുമതല','text',''],['desc','വിവരണം','text',''],['phone','ഫോൺ','tel',''],['phone2','ഫോൺ 2','tel','']]},
- settings:{t:'ക്രമീകരണങ്ങൾ',ic:'lock',single:1,f:[['posterUrl','വിജയികളുടെ പോസ്റ്റർ — അധിക പോസ്റ്റർ ലിങ്ക് (ഓപ്ഷണൽ)','url','https://']]}
+ settings:{t:'ക്രമീകരണങ്ങൾ',ic:'lock',single:1,f:[['kiteUrl','ഔദ്യോഗിക റിസൾട്ട് ലിങ്ക് (KITE ഉത്സവം)','url','https://'],['posterUrl','വിജയികളുടെ പോസ്റ്റർ — അധിക പോസ്റ്റർ ലിങ്ക് (ഓപ്ഷണൽ)','url','https://']]}
 };
 const WF=[['place','സ്ഥാനം','select',Object.entries(PLACE).map(([k,v])=>[k,v[0]])],['name','വിജയിയുടെ പേര്','text','',1],['info','സ്കൂൾ / സ്ഥലം / വിവരം','text',''],['photo','ഫോട്ടോ','image','']];
 function renderAdmin(){
@@ -2481,6 +2496,13 @@ function findShow(){
 const RS={fest:'gen',cat:'ALL',q:''};
 const FICON={gen:'🎭',ar:'🌙',sk:'🪔'};
 function resItems(fest,cat){return ITEMS.filter(x=>(fest==='all'||x.fest===fest)&&(cat==='ALL'||x.cat===cat)).sort((a,b)=>a.code-b.code)}
+const KITE_DEF='https://ulsavam.kite.kerala.gov.in/2026/kalolsavam-district-2026/index.php/home/districtHome/R0hKV0NVM1BiRGd2OGM5U1Z3YloyZz09';
+const KITE_URL=()=>String((ST.settings||{}).kiteUrl||KITE_DEF).trim();
+let KITE_SHOW=true;
+function kiteCard(){const u=KITE_URL();return `<div class="kcard"><div class="kch"><span class="kci">🏛️</span><div><b>Official Results</b><small>KITE ഉത്സവം · കണ്ണൂർ റവന്യൂ ജില്ല കലോത്സവം 2026</small></div></div>
+ <div class="kcb"><button type="button" class="btn pri sm" style="--c:#0f6a72" id="kitet">${KITE_SHOW?'▲ ചുരുക്കുക':'▼ ഇവിടെ തുറക്കുക'}</button><a class="btn pri sm" style="--c:#b3261e" href="${esc(u)}" target="_blank" rel="noopener">പുതിയ ടാബിൽ ↗</a><a class="btn ghost sm" href="#points">📊 Points</a></div>
+ ${KITE_SHOW?`<div class="kfw"><div class="pfload" id="kload"><span class="spin"></span>ഔദ്യോഗിക ഫലം ലോഡ് ചെയ്യുന്നു…</div><iframe id="kitef" src="${esc(u)}" title="KITE ഉത്സവം ഔദ്യോഗിക ഫലം" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe></div><p class="note">പേജ് ഇവിടെ തുറക്കുന്നില്ലെങ്കിൽ "പുതിയ ടാബിൽ" അമർത്തുക.</p>`:''}</div>`}
+function bindKite(){const t=$('#kitet');if(t)t.onclick=()=>{KITE_SHOW=!KITE_SHOW;renderResultsK()};const f=$('#kitef');if(f)f.addEventListener('load',()=>{const l=$('#kload');l&&l.remove()})}
 function renderResultsK(){
  const all=ITEMS.filter(x=>resOf(x.code));const latest=all.slice().sort((a,b)=>(resOf(b.code).ts||0)-(resOf(a.code).ts||0)).slice(0,6);
  const cats=RS.fest==='gen'?['ALL','UP','HS','HSS']:['ALL','UP','HS'];if(!cats.includes(RS.cat))RS.cat='ALL';
@@ -2488,7 +2510,7 @@ function renderResultsK(){
  const out=L.filter(x=>resOf(x.code)),wait=L.filter(x=>!resOf(x.code));
  const pdfs=Object.entries(ST.rpdfs||{}).filter(([k])=>k.startsWith(RS.fest+'_')&&(RS.cat==='ALL'||k===RS.fest+'_'+RS.cat));
  const rrow=x=>{const r=resOf(x.code);const top=r?(r.rows||[]).find(w=>w.pl===1)||null:null;return `<button type="button" class="rrow${r?'':' wait'}" data-res="${x.code}"><span class="rc">${x.code}</span><span class="rn"><b>${itTitle(x)} <em>${x.cat}</em></b><small>${r?(top?`🥇 First: ${esc(top.n||'')} · ${esc(top.s||'')}${x.cat!=='UP'?' · ✔ Eligible':''}`:'Results out'):'Results awaited'}</small></span><span class="ch">›</span></button>`};
- scr('results').innerHTML=`<div class="rsearch"><div class="rsh">${I.search2}<div><b>Find a result by item code or name</b><small>സമയക്രമത്തിലെ ഇനം കോഡ് അല്ലെങ്കിൽ പേര് നൽകുക</small></div></div>
+ scr('results').innerHTML=`${kiteCard()}<h4 class="fsh" style="margin-top:20px">🎨 ആപ്പിലെ ഫലങ്ങൾ · പോസ്റ്റർ</h4><div class="rsearch"><div class="rsh">${I.search2}<div><b>Find a result by item code or name</b><small>സമയക്രമത്തിലെ ഇനം കോഡ് അല്ലെങ്കിൽ പേര് നൽകുക</small></div></div>
   <div class="fbox">#<input id="rq" type="search" placeholder="e.g. 631 or Mono Act" value="${esc(RS.q)}" aria-label="ഇനം തിരയുക"></div>
   <div class="rtry">Try: ${[631,301,944].map(c=>`<button type="button" class="chip" data-rq="${c}" style="--c:#d68a00"><i></i>${c}</button>`).join('')}</div></div>
  <div class="ftabs">${['gen','ar','sk'].map(f=>`<button type="button" data-rf="${f}" class="${RS.fest===f?'on':''}"><span>${FICON[f]}</span>${FEST[f]}</button>`).join('')}</div>
@@ -2499,7 +2521,8 @@ function renderResultsK(){
  ${latest.length&&!RS.q?`<h4 class="fsh">Latest results</h4><div class="rlist">${latest.map(rrow).join('')}</div>`:''}
  <h4 class="fsh">Results out <em>${out.length}</em></h4><div class="rlist">${out.map(rrow).join('')||'<div class="empty">ഫലങ്ങൾ പ്രസിദ്ധീകരിച്ചിട്ടില്ല</div>'}</div>
  <h4 class="fsh">Results awaited <em>${wait.length}</em></h4><div class="rlist">${wait.slice(0,80).map(rrow).join('')}</div>`;
- const q=$('#rq');q.addEventListener('input',()=>{RS.q=q.value.trim();clearTimeout(q._t);q._t=setTimeout(()=>{renderResultsK();const n=$('#rq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},300)});
+ bindKite();
+ const q=$('#rq');q.addEventListener('input',()=>{RS.q=q.value.trim();clearTimeout(q._t);q._t=setTimeout(()=>{KITE_SHOW=false;renderResultsK();const n=$('#rq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},300)});
 }
 function openRes(code){
  const x=ICODE[code];if(!x)return;const r=resOf(code);const v=VB[x.v]||{};
@@ -2534,12 +2557,24 @@ function pointRows(){
  let rk=0,lastP=null;L.forEach((a,i)=>{if(a.p!==lastP){rk=i+1;lastP=a.p}a.rank=rk});
  return{L,out,tot};
 }
+let KT=0;
+function kiteTables(){const K=ST.kite;if(!K||!(K.tables||[]).length)return [];return K.tables.filter(t=>(t.rows||[]).length>1&&t.rows.some(r=>r.some(c=>/^\d+(\.\d+)?$/.test(c))))}
+function kitePointsHTML(){
+ const T=kiteTables();const K=ST.kite;
+ if(!T.length)return `<div class="kpts"><div class="kch"><span class="kci">🏛️</span><div><b>KITE ഔദ്യോഗിക പോയിന്റ് നില</b><small>${K&&K.ts?'അവസാനം പരിശോധിച്ചത് '+fmtT(K.ts)+' · പട്ടിക കണ്ടെത്തിയില്ല':'സെർവർ KITE-ൽ നിന്ന് പോയിന്റ് നില എടുത്തുതുടങ്ങിയാൽ ഇവിടെ കാണാം'}</small></div></div><a class="btn ghost sm" href="${esc(KITE_URL())}" target="_blank" rel="noopener">KITE പേജ് തുറക്കുക ↗</a></div>`;
+ if(KT>=T.length)KT=0;const t=T[KT];const H=t.rows[0],B=t.rows.slice(1);
+ const name=(t.t||'').replace(/\s+/g,' ').slice(0,40);
+ return `<div class="kpts"><div class="kch"><span class="kci">🏛️</span><div><b>KITE ഔദ്യോഗിക പോയിന്റ് നില</b><small>ഓരോ 5 മിനിറ്റിലും സ്വയം പുതുക്കും · ${fmtT(K.ts)}</small></div></div>
+ ${T.length>1?`<div class="ptabs">${T.map((x,i)=>`<button type="button" data-kt="${i}" class="${i===KT?'on':''}">${esc((x.t||'പട്ടിക').slice(0,30))}${T.filter(y=>y.t===x.t).length>1?' '+(T.filter((y,j)=>y.t===x.t&&j<=i).length):''}</button>`).join('')}</div>`:''}
+ <div class="ktw"><table class="kt"><thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${B.map((r,i)=>`<tr class="${i<3?'k'+(i+1):''}">${r.map((c,j)=>`<td${/^\d+(\.\d+)?$/.test(c)?' class="n"':''}>${j===0&&i<3&&/^\d+$/.test(c)?['🥇','🥈','🥉'][i]+' ':''}${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <a class="btn ghost sm" href="${esc(t.u||KITE_URL())}" target="_blank" rel="noopener" style="margin-top:8px">ഉറവിടം: KITE ↗</a></div>`;
+}
 function renderPoints(){
  const cats=PT.fest==='all'||PT.fest==='gen'?['ALL','UP','HS','HSS']:['ALL','UP','HS'];if(!cats.includes(PT.cat))PT.cat='ALL';
  const {L,out,tot}=pointRows();const top=L.slice(0,5);const mx=Math.max(1,...top.map(a=>a.p));
  const podOrder=[3,1,0,2,4].filter(i=>top[i]);const colr=['#f0b429','#9aa5b1','#d08a4c','#5b8def','#2ec4b6'];
  const chips=a=>`<span class="gchip g-A">A ${a.A}</span><span class="gchip g-B">B ${a.B}</span><span class="gchip g-C">C ${a.C}</span>`;
- scr('points').innerHTML=`<div class="ptabs">${[['all','Overall'],['gen','General'],['ar','Arabic'],['sk','Sanskrit']].map(([k,n])=>`<button type="button" data-pf="${k}" class="${PT.fest===k?'on':''}">${k==='all'?'🏆 ':FICON[k]+' '}${n}</button>`).join('')}</div>
+ scr('points').innerHTML=`${kitePointsHTML()}<h4 class="fsh" style="margin-top:20px">📊 ആപ്പിൽ ചേർത്ത ഫലങ്ങളിൽ നിന്ന്</h4><div class="ptabs">${[['all','Overall'],['gen','General'],['ar','Arabic'],['sk','Sanskrit']].map(([k,n])=>`<button type="button" data-pf="${k}" class="${PT.fest===k?'on':''}">${k==='all'?'🏆 ':FICON[k]+' '}${n}</button>`).join('')}</div>
  <div class="seg"><button type="button" data-pb="sd" class="${PT.by==='sd'?'on':''}">By sub-district</button><button type="button" data-pb="school" class="${PT.by==='school'?'on':''}">By school</button></div>
  <div class="seg sm">${cats.map(c=>`<button type="button" data-pc="${c}" class="${PT.cat===c?'on':''}">${c==='ALL'?'All':c}</button>`).join('')}</div>
  <div class="rprog"><span>${out} of ${tot} results out</span><i style="--p:${Math.round(out/Math.max(1,tot)*100)}%"></i></div>
@@ -2673,6 +2708,7 @@ function adminResultsHTML(){
  const sel=ADM.rc&&ICODE[ADM.rc]?ICODE[ADM.rc]:null;
  const opts=ITEMS.slice().sort((a,b)=>a.code-b.code).filter(y=>!ADM.rf||String(y.code).startsWith(ADM.rf)||(y.en||'').toLowerCase().includes(ADM.rf.toLowerCase())||y.n.includes(ADM.rf));
  return `<p class="ahelp">ഇനം തിരഞ്ഞെടുത്ത് ആ ഇനത്തിന്റെ മാത്രം ഫലം ചേർക്കുക — ഫലത്തിന്റെ PDF അപ്‌ലോഡ് ചെയ്യാം, അല്ലെങ്കിൽ കൈകൊണ്ട് ചേർക്കാം. ഒന്നാം സ്ഥാനം (First) മാത്രമേ കാണിക്കൂ; HS, HSS ഇനങ്ങളിൽ ഒന്നാം സ്ഥാനക്കാർക്ക് "Eligible for Higher Level" എന്ന് സ്വയം വരും.</p>
+ <div class="slot" style="margin-bottom:12px"><div><b>🏛️ KITE ഔദ്യോഗിക ഫലം / പോയിന്റ്</b><small>${ST.kite&&ST.kite.ts?'അവസാനം പുതുക്കിയത് '+fmtT(ST.kite.ts)+' · '+kiteTables().length+' പട്ടികകൾ':'ഇതുവരെ എടുത്തിട്ടില്ല'}</small></div><button type="button" class="btn pri sm" style="--c:#0f6a72" id="kitesync">↻ ഇപ്പോൾ പുതുക്കുക</button></div>
  <div class="rpick"><h4 class="fsh" style="margin-top:0">1 · ഇനം തിരഞ്ഞെടുക്കുക</h4>
  <input class="search" id="arf" type="search" placeholder="കോഡ് / പേര് തിരയുക — ഉദാ: 631" value="${esc(ADM.rf||'')}">
  <select id="arsel" size="6">${opts.map(y=>`<option value="${y.code}"${sel&&sel.code===y.code?' selected':''}>${resOf(y.code)?'✓ ':''}${y.code} · ${esc(y.en||y.n)} · ${y.cat}${y.g?' '+y.g:''} · ${FEST[y.fest]}</option>`).join('')}</select>
@@ -2686,6 +2722,7 @@ function adminResultsHTML(){
 function resActs(c){const r=rawRes(c);return `<div class="racts">${r.hid?`<button type="button" class="btn pri sm" style="--c:#2e9e48" data-rpub="${c}">▶ വീണ്ടും പ്രസിദ്ധീകരിക്കുക</button>`:`<button type="button" class="btn ghost sm" data-runpub="${c}">⏸ പ്രസിദ്ധീകരണം റദ്ദാക്കുക</button>`}<button type="button" class="btn ghost sm rdelb" data-rdel="${c}">${I.trash}ഫലം ഡിലീറ്റ് ചെയ്യുക</button></div>`}
 async function setResHid(c,h){const R0=clone(ST.results||{});if(!R0[c])return;if(h)R0[c].hid=1;else{delete R0[c].hid;R0[c].ts=Date.now()}try{await saveKey('results',R0);toast(h?'ഫലം പിൻവലിച്ചു — Results പേജിൽ ഇനി കാണില്ല':'ഫലം വീണ്ടും പ്രസിദ്ധീകരിച്ചു ✓');renderAdmin()}catch(e){toast(e.message)}}
 function adminResultsBind(){
+ const ks=$('#kitesync');if(ks)ks.onclick=async()=>{if(MODE!=='remote'){toast('ഓൺലൈൻ മോഡിൽ മാത്രം');return}ks.disabled=true;ks.textContent='പുതുക്കുന്നു…';try{const j=await post({pw:adminPw(),action:'kitesync'});if(j&&j.ok){toast('KITE: '+j.tables+' പട്ടികകൾ ✓');await fetchRemote();renderAdmin()}else toast(j&&j.err==='action'?'Apps Script-ൽ പുതിയ Code.gs ഇട്ട് New version Deploy ചെയ്യുക':'KITE പേജ് എടുക്കാനായില്ല')}catch(e){toast('സെർവർ പിശക്')}ks.disabled=false;ks.textContent='↻ ഇപ്പോൾ പുതുക്കുക'};
  const sl=$('#arsel');if(sl)sl.addEventListener('change',()=>{ADM.rc=+sl.value;renderAdmin()});
  const rf=$('#arf');if(rf)rf.addEventListener('input',()=>{ADM.rf=rf.value.trim();clearTimeout(rf._t);rf._t=setTimeout(()=>{const m=ITEMS.find(y=>String(y.code)===ADM.rf);if(m)ADM.rc=m.code;renderAdmin();const n=$('#arf');n&&(n.focus(),n.setSelectionRange(n.value.length,n.value.length))},350)});
  const fi=$('#ritem');if(fi)fi.addEventListener('change',async()=>{const f=fi.files[0];if(!f)return;const code=ADM.rc;toast('PDF വായിക്കുന്നു…');
@@ -2829,6 +2866,7 @@ document.addEventListener('click',e=>{
  if((b=t.closest('[data-rf]'))){RS.fest=b.dataset.rf;renderResultsK();return}
  if((b=t.closest('[data-rc]'))&&b.closest('.seg')){RS.cat=b.dataset.rc;renderResultsK();return}
  if((b=t.closest('[data-rq]'))){RS.q=b.dataset.rq;renderResultsK();return}
+ if((b=t.closest('[data-kt]'))){KT=+b.dataset.kt;renderPoints();return}
  if((b=t.closest('[data-pf]'))){PT.fest=b.dataset.pf;PT.open=null;renderPoints();return}
  if((b=t.closest('[data-pb]'))){PT.by=b.dataset.pb;PT.open=null;renderPoints();return}
  if((b=t.closest('[data-pc]'))){PT.cat=b.dataset.pc;renderPoints();return}
